@@ -3,20 +3,23 @@ const base = import.meta.env.BASE_URL
 export const site = {
   resume: `${base}resume.pdf`,
   photo: (width: number, ext: string) => `${base}photos/ale-${width}.${ext}`,
+  hats: (width: number, ext: string) => `${base}photos/orange-hats-${width}.${ext}`,
   email: 'alejandroblancoxwork@gmail.com',
   instagram: 'https://www.instagram.com/alejandroblanco/',
   linkedin: 'https://www.linkedin.com/in/alejandro-a-blanco-1a8886231/',
 }
 
 export const funnel = {
+  label: 'How INVEXA Growth works',
   title: 'From content to booked appointment',
-  intro: 'Good content gets attention. Here’s how I turn it into appointments.',
+  intro:
+    'INVEXA Growth helps clinics, spas and other medical businesses bring in patients. I built this system and deployed it for clinics and other businesses.',
   steps: [
     { title: 'Content', text: 'I plan, script and produce original videos.' },
     { title: 'Campaign', text: 'I turn those videos into Meta ad campaigns.' },
     { title: 'Landing page', text: 'Each ad leads to a page about that specific service.' },
-    { title: 'AI agent', text: 'I train an AI agent to qualify each lead.' },
-    { title: 'Appointment', text: 'The system sends qualified leads to book and automates follow-up.' },
+    { title: 'AI agents', text: 'I train AI agents on WhatsApp and Instagram to qualify leads.' },
+    { title: 'Appointment', text: 'Qualified leads book through Calendly. Follow-up is automated.' },
     { title: 'Reporting', text: 'I find what worked and use it to improve the campaign.' },
   ],
   loop: 'What I learn goes into the next round',

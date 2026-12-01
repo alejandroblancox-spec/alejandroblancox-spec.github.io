@@ -3,7 +3,7 @@ import { Play, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Video } from '@/videos'
 
-function PlayerDialog({ video, onClose }: { video: Video; onClose: () => void }) {
+export function PlayerDialog({ video, onClose }: { video: Video; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
 
@@ -66,6 +66,34 @@ function PlayerDialog({ video, onClose }: { video: Video; onClose: () => void })
   )
 }
 
+/** The cover image, with a play icon and the video length unless badges are off. */
+export function CoverArt({ video, eager, badges = true }: { video: Video; eager: boolean; badges?: boolean }) {
+  const badge = cn('absolute bottom-3 motion-safe:transition-opacity motion-safe:duration-300', !badges && 'opacity-0')
+
+  return (
+    <>
+      <img
+        src={video.poster}
+        width={720}
+        height={1280}
+        alt=""
+        loading={eager ? 'eager' : 'lazy'}
+        decoding={eager ? 'sync' : 'async'} // sync keeps a loaded cover from appearing blank
+        draggable={false}
+        onContextMenu={(event) => event.preventDefault()}
+        style={{ objectPosition: video.focus }}
+        className="no-save h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-80"
+      />
+      <span className={cn(badge, 'left-3 flex size-12 items-center justify-center bg-mango text-foreground')}>
+        <Play aria-hidden="true" size={20} fill="currentColor" />
+      </span>
+      <span aria-hidden="true" className={cn(badge, 'right-3 bg-foreground px-2 py-1 text-sm font-semibold text-background')}>
+        {video.length}
+      </span>
+    </>
+  )
+}
+
 /** A cover image that opens the video. The video file only loads after a click. */
 export function VideoCover({ video, className, eager = false }: { video: Video; className?: string; eager?: boolean }) {
   const [open, setOpen] = useState(false)
@@ -78,24 +106,7 @@ export function VideoCover({ video, className, eager = false }: { video: Video; 
         onClick={() => setOpen(true)}
         className={cn('group relative block aspect-[9/16] w-full cursor-pointer overflow-hidden bg-foreground', className)}
       >
-        <img
-          src={video.poster}
-          width={720}
-          height={1280}
-          alt=""
-          loading={eager ? 'eager' : 'lazy'}
-          decoding="async"
-          draggable={false}
-          onContextMenu={(event) => event.preventDefault()}
-          style={{ objectPosition: video.focus }}
-          className="no-save h-full w-full object-cover transition-opacity duration-300 group-hover:opacity-80"
-        />
-        <span className="absolute bottom-3 left-3 flex size-12 items-center justify-center bg-mango text-foreground">
-          <Play aria-hidden="true" size={20} fill="currentColor" />
-        </span>
-        <span aria-hidden="true" className="absolute right-3 bottom-3 bg-foreground px-2 py-1 text-sm font-semibold text-background">
-          {video.length}
-        </span>
+        <CoverArt video={video} eager={eager} />
         <span className="sr-only">Play video: {video.title}, {video.kind}, {video.length}</span>
       </button>
       {open && <PlayerDialog video={video} onClose={() => setOpen(false)} />}

@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { Funnel } from '@/components/funnel'
 import { LinkButton } from '@/components/link-button'
 import { NameReveal, Reveal } from '@/components/motion'
+import { VideoCarousel } from '@/components/video-carousel'
 import { VideoCover } from '@/components/video-player'
 import { aiSkills, experience, site, skills, software } from '@/content'
 import { videos, yauca } from '@/videos'
@@ -169,24 +170,22 @@ function Yauca() {
   )
 }
 
-function Healthcare() {
+function PeaceOfMind() {
+  const results = [
+    ['~60', 'qualified leads a month', 'On $80/day in Meta ad spend.'],
+    ['6.9M+', 'video views', 'Across the clinic’s TikTok and Instagram.'],
+  ]
   return (
-    <article aria-labelledby="healthcare" className="gutter panel snap-start">
-      <Reveal>
-        <p className="font-semibold text-muted-foreground">Healthcare and wellness</p>
-        <h3 id="healthcare" className="display mt-2 max-w-[18ch] text-[clamp(3rem,min(6.4vw,11svh),6.5rem)] lg:max-w-[28ch] lg:text-[clamp(2.6rem,min(6vw,calc(18svh-3.7rem)),6rem)]">
-          About 60 leads a month for a wellness clinic
-        </h3>
-        <p className="mt-4 font-serif text-[1.25rem] leading-snug">
-          I lead content and campaigns at a wellness clinic. Through INVEXA, I also help other clinics bring in patients.
-        </p>
-      </Reveal>
-      <div className="mt-8 grid gap-10 lg:mt-[4svh] lg:grid-cols-2 lg:gap-0">
-        <Reveal className="grid content-start gap-4 lg:pr-14">
-          <div className="border-t-4 border-foreground pt-4">
-            <p className="text-2xl font-bold">Peace of Mind Wellness</p>
-            <p className="text-muted-foreground">Clinic Operations &amp; Marketing Manager, 2024 to present</p>
-          </div>
+    <article aria-labelledby="peace-of-mind" className="snap-start md:grid md:min-h-svh md:grid-cols-[64fr_36fr]">
+      <div className="gutter panel">
+        <Reveal>
+          <p className="font-semibold text-muted-foreground">Peace of Mind Wellness</p>
+          <h3 id="peace-of-mind" className="display mt-2 text-[clamp(2.8rem,min(5vw,10svh),5.5rem)]">
+            From physical therapy clinic to wellness center
+          </h3>
+          <p className="mt-3 text-muted-foreground">Clinic Operations &amp; Marketing Manager, 2024 to present</p>
+        </Reveal>
+        <Reveal className="mt-6 grid gap-5 lg:mt-[3.5svh]">
           <Step name="Problem">
             <p>Peace of Mind was a physical therapy clinic with very little online presence.</p>
           </Step>
@@ -200,26 +199,19 @@ function Healthcare() {
               improve performance.
             </p>
           </Step>
-          <Step name="Result">
-            <p>About 60 qualified leads a month on $80/day in Meta ad spend, and 6.9M+ video views across the clinic’s TikTok and Instagram.</p>
-          </Step>
         </Reveal>
-        <Reveal className="grid content-start gap-4 max-lg:min-h-[80svh] max-lg:snap-start max-lg:content-center max-lg:py-6 lg:border-l lg:border-border lg:pl-14">
-          <div className="border-t-4 border-mango pt-4">
-            <p className="text-2xl font-bold">INVEXA Growth</p>
-            <p className="text-muted-foreground">Digital Communications &amp; Campaign Lead, 2025 to present</p>
-          </div>
-          <Step name="What it is">
-            <p>
-              INVEXA Growth helps clinics, spas and other medical businesses bring in patients with an automated system. It
-              covers the full funnel, from content to booked appointments.
-            </p>
-          </Step>
-          <Step name="What I do">
-            <p>I built the six-step system above and deployed it for clinics and other businesses.</p>
-            <p>We used AI agents on WhatsApp and Instagram to qualify leads, and Calendly to book appointments.</p>
-          </Step>
-        </Reveal>
+      </div>
+      <div className="gutter panel bg-mango max-md:snap-start md:px-[clamp(1.5rem,3vw,3.5rem)]">
+        <h4 className="text-base font-bold">Result</h4>
+        <dl className="mt-3 grid gap-[4svh]">
+          {results.map(([value, label, text]) => (
+            <div key={label} className="flex flex-col border-t-2 border-foreground pt-4">
+              <dt className="order-2 mt-2 text-xl font-bold">{label}</dt>
+              <dd className="display order-1 text-[clamp(4.5rem,min(8.5vw,17svh),9rem)]">{value}</dd>
+              <dd className="order-3 mt-1 font-serif text-[1.15rem] leading-snug">{text}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </article>
   )
@@ -231,37 +223,59 @@ function Work() {
       <h2 id="work-title" className="sr-only">Work</h2>
       <Yauca />
       <Funnel />
-      <Healthcare />
+      <PeaceOfMind />
     </section>
   )
 }
 
 function Videos() {
   return (
-    <section id="videos" aria-labelledby="videos-title" className="panel snap-start overflow-hidden bg-foreground text-background">
-      <h2 id="videos-title" className="gutter display text-[clamp(3.5rem,min(9vw,15svh),8rem)]">Videos</h2>
-      <p className="gutter mt-3 font-serif text-[1.25rem] leading-snug">Food stories, brand films and AI video.</p>
-      {/* Swipe sideways on smaller screens. One row of eight on desktop. */}
-      <ul className="gutter no-scrollbar mt-6 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto py-1 xl:mt-[4svh] xl:grid xl:grid-cols-8 xl:gap-3 xl:overflow-visible">
-        {videos.map((video) => (
-          <li key={video.id} className="w-[min(68vw,calc(54svh*9/16))] shrink-0 snap-start xl:w-auto">
-            <VideoCover video={video} />
-            <h3 className="mt-3 text-lg leading-tight font-bold xl:text-base">{video.title}</h3>
-            <p className="mt-1 font-serif text-[1.05rem] leading-snug text-background/80 xl:text-base">{video.kind}</p>
-          </li>
-        ))}
-      </ul>
+    <section id="videos" aria-labelledby="videos-title" className="panel snap-start overflow-clip bg-foreground text-background">
+      <VideoCarousel videos={videos}>
+        <h2 id="videos-title" className="display text-[clamp(3.5rem,min(9vw,15svh),8rem)]">Videos</h2>
+        <p className="mt-3 font-serif text-[1.05rem] leading-snug md:text-[1.25rem]">Food stories, brand films and AI video.</p>
+      </VideoCarousel>
     </section>
   )
 }
 
+const hatsSizes = '(min-width: 1280px) 29vw, 100vw'
+const hatsSrcSet = (ext: string) => [480, 800, 920].map((w) => `${site.hats(w, ext)} ${w}w`).join(', ')
+
 function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-title" className="gutter panel snap-start border-t border-border bg-white">
-      <h2 id="experience-title" className="display text-[clamp(3rem,min(6vw,9svh),5rem)]">Experience</h2>
-      <ol className="mt-5 lg:mt-[3svh]">
+    <section
+      id="experience"
+      aria-labelledby="experience-title"
+      className="relative snap-start border-t border-border bg-white md:gutter md:panel xl:[--hats:min(29vw,50svh)] xl:pr-[calc(var(--hats)+var(--gutter))]"
+    >
+      {/* Phones: the photo fills one screen behind the heading. Wide screens: a full-height column. Hidden in between. */}
+      <div className="relative max-md:h-svh md:contents">
+        <picture className="absolute inset-0 md:max-xl:hidden xl:left-auto xl:w-(--hats)">
+          <source type="image/avif" srcSet={hatsSrcSet('avif')} sizes={hatsSizes} />
+          <img
+            src={site.hats(800, 'webp')}
+            srcSet={hatsSrcSet('webp')}
+            sizes={hatsSizes}
+            width={920}
+            height={1636}
+            loading="lazy"
+            decoding="async"
+            alt="Two people in large orange hats and white overalls walking toward the camera on a city sidewalk"
+            className="h-full w-full object-cover object-[45%_62%]"
+          />
+        </picture>
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-foreground via-foreground/75 to-transparent md:hidden" />
+        <h2
+          id="experience-title"
+          className="display text-[clamp(3rem,min(6vw,9svh),5rem)] max-md:gutter max-md:absolute max-md:bottom-8 max-md:text-[4rem] max-md:text-background"
+        >
+          Experience
+        </h2>
+      </div>
+      <ol className="max-md:gutter max-md:snap-start max-md:py-8 md:mt-5 lg:mt-[3svh]">
         {experience.map((job) => (
-          <li key={job.company} className="grid gap-x-10 gap-y-1 border-t border-border py-3.5 md:grid-cols-[9rem_1fr_1.4fr]">
+          <li key={job.company} className="grid gap-x-10 gap-y-1 border-t border-border py-3.5 md:grid-cols-[9rem_1fr_1.4fr] xl:grid-cols-[7.5rem_1fr_1.4fr] xl:gap-x-6 xl:py-[min(0.75rem,1.2svh)]">
             <p className="text-muted-foreground">{job.dates}</p>
             <div>
               <h3 className="text-xl leading-tight font-bold">{job.title}</h3>
@@ -270,7 +284,7 @@ function Experience() {
             <p className="max-w-[66ch] font-serif text-[1.08rem] leading-[1.38]">{job.text}</p>
           </li>
         ))}
-        <li className="grid gap-x-10 gap-y-1 border-y border-border py-3.5 md:grid-cols-[9rem_1fr_1.4fr]">
+        <li className="grid gap-x-10 gap-y-1 border-y border-border py-3.5 md:grid-cols-[9rem_1fr_1.4fr] xl:grid-cols-[7.5rem_1fr_1.4fr] xl:gap-x-6 xl:py-[min(0.75rem,1.2svh)]">
           <p className="text-muted-foreground">Education</p>
           <div>
             <h3 className="text-xl leading-tight font-bold">B.A. in Hospitality Management</h3>
@@ -326,9 +340,6 @@ function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="gutter panel snap-start bg-mango">
       <h2 id="contact-title" className="display text-[clamp(4rem,11vw,10rem)]">Let’s talk</h2>
-      <p className="mt-6 max-w-[42ch] font-serif text-[1.35rem] leading-snug">
-        I’m looking for a marketing, social media or content role, ideally in hospitality, food or lifestyle.
-      </p>
       <p className="mt-8">
         <a
           href={`mailto:${site.email}`}
