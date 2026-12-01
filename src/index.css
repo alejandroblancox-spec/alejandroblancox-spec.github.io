@@ -31,7 +31,8 @@
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   html:has(dialog[open]) { overflow: hidden; }
   body { @apply bg-background font-sans text-foreground antialiased; }
-  section[id] { scroll-margin-top: 1rem; }
+  /* Soft stops: scrolling settles on a section when it ends close to one, and never traps the page. */
+  @media (prefers-reduced-motion: no-preference) { html { scroll-snap-type: y proximity; } }
   p, dd { text-wrap: pretty; }
   :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -45,6 +46,20 @@
   letter-spacing: -0.01em;
   word-spacing: 0.09em;
   text-wrap: balance;
+}
+
+/* Fills the screen when the content fits, and grows when it does not, so nothing is cut off. */
+@utility panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding-block: clamp(1.5rem, 4.5svh, 4.5rem);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
 }
 
 /* Turns off the long-press save menu on iPhone and iPad */

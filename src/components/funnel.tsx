@@ -9,9 +9,9 @@ export function Funnel() {
   const reduced = useReducedMotion()
 
   return (
-    <article id="process" aria-labelledby="funnel" className="gutter bg-white py-16 lg:py-24">
-      <h3 id="funnel" className="display max-w-[15ch] text-[clamp(3.2rem,7.5vw,7rem)]">{funnel.title}</h3>
-      <p className="mt-6 max-w-[46ch] text-balance font-serif text-[1.35rem] leading-snug">{funnel.intro}</p>
+    <article id="process" aria-labelledby="funnel" className="gutter panel snap-start bg-white">
+      <h3 id="funnel" className="display max-w-[15ch] text-[clamp(2.6rem,min(6.4vw,12svh),6.5rem)] lg:max-w-[22ch]">{funnel.title}</h3>
+      <p className="mt-4 max-w-[70ch] text-balance font-serif text-[1.25rem] leading-snug">{funnel.intro}</p>
 
       {/* Only the connecting line animates. The text is always visible. */}
       <m.ol
@@ -19,12 +19,12 @@ export function Funnel() {
         initial={reduced ? false : 'hidden'}
         whileInView="show"
         viewport={{ once: true, amount: 0.3 }}
-        className="mt-12 grid lg:grid-cols-6 lg:gap-6"
+        className="mt-5 grid lg:mt-[6svh] lg:grid-cols-6 lg:gap-6"
       >
         {funnel.steps.map(({ title, text }, i) => (
           <li
             key={title}
-            className="relative grid grid-cols-[2.5rem_1fr] gap-x-5 pb-9 last:pb-0 lg:block lg:pb-0"
+            className="relative grid grid-cols-[2.5rem_1fr] gap-x-4 pb-3 last:pb-0 lg:block lg:pb-0"
           >
             {i < funnel.steps.length - 1 && (
               <m.span
@@ -41,7 +41,7 @@ export function Funnel() {
             </span>
             <div className="lg:mt-5">
               <h4 className="text-xl leading-tight font-bold">{title}</h4>
-              <p className="mt-2 max-w-[38ch] font-serif text-lg leading-snug">{text}</p>
+              <p className="mt-0.5 max-w-[42ch] font-serif text-[1.05rem] leading-snug lg:mt-2 lg:text-lg">{text}</p>
             </div>
           </li>
         ))}
@@ -54,7 +54,7 @@ export function Funnel() {
           {funnel.loop}
         </p>
       </div>
-      <p className="mt-9 flex items-center gap-5 text-lg font-bold lg:hidden">
+      <p className="mt-4 flex items-center gap-4 text-lg font-bold lg:hidden">
         <span className="flex size-10 shrink-0 items-center justify-center border-4 border-mango">
           <RotateCcw aria-hidden="true" size={18} />
         </span>

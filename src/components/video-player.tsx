@@ -67,7 +67,7 @@ function PlayerDialog({ video, onClose }: { video: Video; onClose: () => void })
 }
 
 /** A cover image that opens the video. The video file only loads after a click. */
-export function VideoCover({ video, className }: { video: Video; className?: string }) {
+export function VideoCover({ video, className, eager = false }: { video: Video; className?: string; eager?: boolean }) {
   const [open, setOpen] = useState(false)
 
   return (
@@ -83,7 +83,7 @@ export function VideoCover({ video, className }: { video: Video; className?: str
           width={720}
           height={1280}
           alt=""
-          loading="lazy"
+          loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           draggable={false}
           onContextMenu={(event) => event.preventDefault()}
