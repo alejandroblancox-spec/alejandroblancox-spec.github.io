@@ -33,7 +33,7 @@ function Hero() {
           <NameReveal lines={['Alejandro', 'Blanco']} />
         </h1>
         <p className="mt-5 max-w-[36ch] text-balance font-serif text-[1.35rem] leading-[1.25] md:mt-[2.4svh] md:text-[clamp(1.2rem,min(2.1vw,3.4svh),1.9rem)]">
-          Bilingual marketer in Miami with a hospitality degree. I write, shoot and edit brand stories, and run campaigns that turn attention into leads.
+          Bilingual marketer in Miami with a hospitality degree, specializing in brand stories, video and campaigns that turn attention into leads.
         </p>
         <div className="mt-5 flex flex-wrap gap-3 md:mt-[2.6svh]">
           <LinkButton href={site.resume} download="Alejandro-Blanco-Resume.pdf">
@@ -78,13 +78,13 @@ function Numbers() {
       <h2 id="results" className="sr-only">Results</h2>
       <dl className="grid md:grid-cols-3 md:gap-8">
         <Figure value="6.9M+" label="Video views">
-          Across Peace of Mind’s TikTok and Instagram, where I lead content strategy and video production.
+          On Peace of Mind’s TikTok and Instagram. Role: leading content strategy and video production.
         </Figure>
         <Figure value="~60" label="Qualified leads a month">
-          From campaigns I manage at Peace of Mind Wellness, on $80/day in Meta ad spend.
+          From campaigns managed for Peace of Mind Wellness, on $80/day in Meta ad spend.
         </Figure>
         <Figure value="67.8K" label="Views on one reel">
-          For Yauca, across Instagram and TikTok. I scripted, shot and edited it.
+          For Yauca, on Instagram and TikTok. Role: scripting, filming and editing.
         </Figure>
       </dl>
     </section>
@@ -134,17 +134,17 @@ function Yauca() {
             <Step name="Problem">
               <p>Yauca needed to bring more people to its food truck.</p>
             </Step>
-            <Step name="What I did">
+            <Step name="Approach">
               <p>
-                People connect with people, so I built the reel around Renzo and Alfredo, two Peruvian cousins who brought
+                People connect with people, so the reel centers on Renzo and Alfredo, two Peruvian cousins who brought
                 their traditional recipes to Miami.
               </p>
               <p>
-                I made it for two audiences: people in Miami and people looking for Peruvian food. I opened with a Miami hook
-                and used Spanish captions, plus hashtags for Peruvian food, Wynwood and Miami food trucks. I scripted, shot
-                and edited it.
+                It speaks to two audiences: people in Miami and people looking for Peruvian food. It opens with a Miami hook
+                and uses Spanish captions, plus hashtags for Peruvian food, Wynwood and Miami food trucks.
+                Role: scripting, filming and editing.
               </p>
-              <p className="text-base text-background/80">Yauca reached out and covered my meal.</p>
+              <p className="text-base text-background/80">Yauca reached out and provided the meal.</p>
             </Step>
             </div>
             <Step name="Result">
@@ -189,14 +189,14 @@ function PeaceOfMind() {
           <Step name="Problem">
             <p>Peace of Mind was a physical therapy clinic with very little online presence.</p>
           </Step>
-          <Step name="What I did">
+          <Step name="Role">
             <p>
-              I helped the clinic expand into a wellness center, with services including IV therapy, peptide therapy and
-              hyperbaric oxygen sessions.
+              Supported the clinic’s expansion into a wellness center, with services including IV therapy, peptide therapy
+              and hyperbaric oxygen sessions.
             </p>
             <p>
-              I lead its content strategy and video production. I also manage its digital campaigns and use the results to
-              improve performance.
+              Lead content strategy and video production. Manage digital campaigns and use the results to improve
+              performance.
             </p>
           </Step>
         </Reveal>

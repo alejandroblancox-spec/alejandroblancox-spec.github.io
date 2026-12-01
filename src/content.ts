@@ -13,16 +13,16 @@ export const funnel = {
   label: 'How INVEXA Growth works',
   title: 'From content to booked appointment',
   intro:
-    'INVEXA Growth helps clinics, spas and other medical businesses bring in patients. I built this system and deployed it for clinics and other businesses.',
+    'INVEXA Growth helps clinics, spas and other medical businesses bring in patients. Role: building this system and deploying it for clinics and other businesses.',
   steps: [
-    { title: 'Content', text: 'I plan, script and produce original videos.' },
-    { title: 'Campaign', text: 'I turn those videos into Meta ad campaigns.' },
+    { title: 'Content', text: 'Plan, script and produce original videos.' },
+    { title: 'Campaign', text: 'Turn those videos into Meta ad campaigns.' },
     { title: 'Landing page', text: 'Each ad leads to a page about that specific service.' },
-    { title: 'AI agents', text: 'I train AI agents on WhatsApp and Instagram to qualify leads.' },
+    { title: 'AI agents', text: 'Train AI agents on WhatsApp and Instagram to qualify leads.' },
     { title: 'Appointment', text: 'Qualified leads book through Calendly. Follow-up is automated.' },
-    { title: 'Reporting', text: 'I find what worked and use it to improve the campaign.' },
+    { title: 'Reporting', text: 'Find what worked and use it to improve the campaign.' },
   ],
-  loop: 'What I learn goes into the next round',
+  loop: 'Results shape the next round',
 }
 
 export const experience = [
@@ -30,25 +30,25 @@ export const experience = [
     title: 'Digital Communications & Campaign Lead',
     company: 'INVEXA Growth',
     dates: '2025 to present',
-    text: 'INVEXA helps clinics, spas and other medical businesses bring in patients. I build the full system, from video and Meta ads to landing pages, AI lead qualification and appointment routing.',
+    text: 'INVEXA helps clinics, spas and other medical businesses bring in patients. Develop its client acquisition system, from video and Meta ads to landing pages, AI lead qualification and appointment routing.',
   },
   {
     title: 'Clinic Operations & Marketing Manager',
     company: 'Peace of Mind Wellness',
     dates: '2024 to present',
-    text: 'I manage campaigns, content and video production, and oversee clinic operations and patient experience.',
+    text: 'Manage campaigns, content and video production. Oversee clinic operations and patient experience.',
   },
   {
     title: 'Marketing & Multimedia Strategist',
     company: 'TruFace Studios',
     dates: '2022 to present',
-    text: 'I take social and video projects from script to publishing and reporting. Through Alkimiads and TikTok LATAM, I directed visuals for campaigns involving Air Wick, Scotch-Brite, Scotch Tape, SmartBeemo and Royal Prestige.',
+    text: 'Manage social and video projects from script to publishing and reporting. Directed visuals through Alkimiads and TikTok LATAM for campaigns involving Air Wick, Scotch-Brite, Scotch Tape, SmartBeemo and Royal Prestige.',
   },
   {
     title: 'Marketing Intern',
     company: 'King Goose Hospitality, Julia & Henry’s',
     dates: '2022',
-    text: 'I managed creative assets, email campaigns, Instagram grids, content calendars and publishing schedules across the venue’s restaurant brands.',
+    text: 'Managed creative assets, email campaigns, Instagram grids, content calendars and publishing schedules across the venue’s restaurant brands.',
   },
 ]
 
