@@ -1,7 +1,6 @@
 const base = import.meta.env.BASE_URL
 
 export const site = {
-  resume: `${base}resume.pdf`,
   photo: (width: number, ext: string) => `${base}photos/ale-${width}.${ext}`,
   hats: (width: number, ext: string) => `${base}photos/orange-hats-${width}.${ext}`,
   email: 'alejandroblancoxwork@gmail.com',

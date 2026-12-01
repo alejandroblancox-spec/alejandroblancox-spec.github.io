@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { LazyMotion, domAnimation } from 'framer-motion'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { Funnel } from '@/components/funnel'
 import { LinkButton } from '@/components/link-button'
 import { NameReveal, Reveal } from '@/components/motion'
@@ -35,11 +35,8 @@ function Hero() {
         <p className="mt-5 max-w-[36ch] text-balance font-serif text-[1.35rem] leading-[1.25] md:mt-[2.4svh] md:text-[clamp(1.2rem,min(2.1vw,3.4svh),1.9rem)]">
           Bilingual marketer in Miami with a hospitality degree, specializing in brand stories, video and campaigns that turn attention into leads.
         </p>
-        <div className="mt-5 flex flex-wrap gap-3 md:mt-[2.6svh]">
-          <LinkButton href={site.resume} download="Alejandro-Blanco-Resume.pdf">
-            Download resume <ArrowDown aria-hidden="true" size={18} />
-          </LinkButton>
-          <LinkButton href="#contact" variant="outline">Contact</LinkButton>
+        <div className="mt-5 md:mt-[2.6svh]">
+          <LinkButton href="#contact">Contact</LinkButton>
         </div>
       </div>
       <picture className="relative block min-h-44 flex-1 md:absolute md:inset-y-0 md:right-0 md:min-h-0 md:w-[42%]">
@@ -349,9 +346,6 @@ function Contact() {
         </a>
       </p>
       <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-        <LinkButton href={site.resume} download="Alejandro-Blanco-Resume.pdf" className="hover:bg-background">
-          Download resume <ArrowDown aria-hidden="true" size={18} />
-        </LinkButton>
         <TextLink href={site.linkedin}>LinkedIn</TextLink>
         <TextLink href={site.instagram}>Instagram</TextLink>
       </div>
