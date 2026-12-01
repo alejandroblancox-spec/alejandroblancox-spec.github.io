@@ -172,7 +172,7 @@ function Healthcare() {
           About 60 leads a month for a wellness clinic
         </h3>
         <p className="mt-6 font-serif text-[1.35rem] leading-snug">
-          The leads came from my work at Peace of Mind Wellness. At INVEXA Growth, I build the full system.
+          I lead content and campaigns at a wellness clinic. Through INVEXA, I also help other clinics bring in patients.
         </p>
       </Reveal>
       <div className="mt-12 grid gap-14 lg:grid-cols-2 lg:gap-0">
