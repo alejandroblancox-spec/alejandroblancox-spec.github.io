@@ -24,11 +24,12 @@ export const yauca: Video = {
 
 export const videos: Video[] = [
   yauca,
-  { id: 'truface-comeback', title: 'TruFace comeback', kind: 'Marketing commercial for TruFace Studios', length: '2:10', ...live('truface-comeback') },
+  { id: 'guava-and-cheese', title: 'Guava and cheese croissant', kind: 'Lady Baker, written and directed', length: '0:41', ...live('guava-and-cheese') },
   { id: 'orange-hats', title: 'Be disruptive', kind: 'TruFace Studios', length: '0:40', ...live('orange-hats') },
+  { id: 'nebula-decor', title: 'Nebula Decor', kind: 'Decor video, written and directed', length: '0:18', ...live('nebula-decor') },
+  { id: 'tres-barrios', title: '3 barrios de Madrid', kind: 'Integra Logis Corp, written and directed in Spanish', length: '0:37', ...live('tres-barrios') },
   { id: 'rain', title: 'A shower turned into cinema', kind: 'E&A Creative Studios', length: '0:33', ...live('rain') },
   { id: 'miami-beach-dance', title: 'Miami Beach dance', kind: 'E&A Creative Studios', length: '0:38', ...live('miami-beach-dance') },
-  { id: 'floating-mattress', title: 'Floating mattress', kind: 'E&A Creative Studios', length: '0:25', ...live('floating-mattress') },
-  { id: 'ea-brand-film', title: 'E&A brand film', kind: 'E&A Creative Studios', length: '0:59', ...live('ea-brand-film') },
+  { id: 'first-offer', title: 'The first offer', kind: 'Written and directed in Spanish', length: '1:10', ...live('first-offer') },
   { id: 'castle-film', title: 'Castle film', kind: 'AI-generated video', length: '0:15', wide: true, focus: '30% 50%', ...live('castle-film') },
 ]

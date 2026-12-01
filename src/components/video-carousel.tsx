@@ -16,7 +16,7 @@ const arrow =
 export function VideoCarousel({ videos, children }: { videos: Video[]; children: ReactNode }) {
   const count = videos.length
   const [index, setIndex] = useState(0)
-  const [moved, setMoved] = useState(false)
+  const [lastStep, setLastStep] = useState(0) // 0 until the first move
   const [playing, setPlaying] = useState(false)
   const stack = useRef<HTMLUListElement>(null)
   const covers = useRef<(HTMLButtonElement | null)[]>([])
@@ -24,11 +24,11 @@ export function VideoCarousel({ videos, children }: { videos: Video[]; children:
   const start = useRef<{ x: number; y: number } | null>(null)
   const swiped = useRef(false)
 
-  function show(next: number) {
+  function move(step: number) {
     // If a cover has focus, keep focus on whichever cover is in front.
     moveFocus.current = stack.current?.contains(document.activeElement) ?? false
-    setMoved(true)
-    setIndex((next + count) % count)
+    setLastStep(step)
+    setIndex((index + step + count) % count)
   }
 
   useLayoutEffect(() => {
@@ -40,7 +40,7 @@ export function VideoCarousel({ videos, children }: { videos: Video[]; children:
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
     event.preventDefault()
-    show(index + (event.key === 'ArrowRight' ? 1 : -1))
+    move(event.key === 'ArrowRight' ? 1 : -1)
   }
 
   // Sideways swipes change the video. touch-pan-y leaves up and down scrolling to the browser,
@@ -57,7 +57,7 @@ export function VideoCarousel({ videos, children }: { videos: Video[]; children:
     start.current = null
     if (Math.abs(x) < SWIPE || Math.abs(x) < Math.abs(y)) return
     swiped.current = true
-    show(index + (x < 0 ? 1 : -1))
+    move(x < 0 ? 1 : -1)
   }
 
   // Ignore the click that can follow a swipe. Keyboard clicks have a detail of 0.
@@ -75,7 +75,7 @@ export function VideoCarousel({ videos, children }: { videos: Video[]; children:
         aria-roledescription="carousel"
         aria-labelledby="videos-title"
         onKeyDown={onKeyDown}
-        className="gutter grid gap-y-5 [--behind:2] [--cover:min(66vw,max(9rem,calc((100svh-19.5rem)*9/16)))] [--peek:0.17] md:[--behind:3] md:[--cover:min(48vw,calc(62svh*9/16))] md:[--peek:0.3] lg:grid-cols-[auto_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-[clamp(3rem,6vw,7rem)] lg:gap-y-0 lg:[--cover:min(27vw,calc(78svh*9/16))]"
+        className="gutter grid gap-y-5 [--behind:2] [--cover:min(66vw,max(9rem,calc((100svh-20rem)*9/16)))] [--peek:0.17] md:[--behind:3] md:[--cover:min(48vw,calc(62svh*9/16))] md:[--peek:0.3] lg:grid-cols-[auto_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-[clamp(3rem,6vw,7rem)] lg:gap-y-0 lg:[--cover:min(27vw,calc(78svh*9/16))]"
       >
         <div className="lg:col-start-2">{children}</div>
 
@@ -88,9 +88,10 @@ export function VideoCarousel({ videos, children }: { videos: Video[]; children:
           className="relative h-[calc(var(--cover)*16/9)] w-[calc(var(--cover)*(1_+_var(--behind)*var(--peek)))] touch-pan-y lg:col-start-1 lg:row-span-2 lg:row-start-1"
         >
           {videos.map((video, i) => {
-            // 0 is the front, 1 to 3 show behind it, 4 waits at the back, and the rest have moved off to the left.
+            // 0 is the front, 1 to 3 show behind it, and the rest are hidden: 4 waits at the back and
+            // the others wait on the left. The last one is always on the left, so it can slide back in. Needs 5 or more videos.
             const slot = (i - index + count) % count
-            const left = slot > BEHIND + 1
+            const left = slot > BEHIND + 1 || slot === count - 1
             const hidden = slot > BEHIND
             const front = slot === 0
             const near = slot <= BEHIND + 1 || slot === count - 1
@@ -99,7 +100,8 @@ export function VideoCarousel({ videos, children }: { videos: Video[]; children:
                 key={video.id}
                 inert={hidden}
                 style={{
-                  zIndex: left ? 50 : 40 - slot,
+                  // Going forward, the old front cover slides off on top. Going back, hidden covers stay underneath.
+                  zIndex: left ? (lastStep < 0 ? 0 : 50) : 40 - slot,
                   transform: left
                     ? 'translateX(-18%)'
                     : `translateX(calc(var(--cover) * var(--peek) * ${slot})) scale(${1 - slot * 0.1})`,
@@ -116,7 +118,7 @@ export function VideoCarousel({ videos, children }: { videos: Video[]; children:
                   }}
                   type="button"
                   aria-haspopup={front ? 'dialog' : undefined}
-                  onClick={() => (front ? setPlaying(true) : show(i))}
+                  onClick={() => (front ? setPlaying(true) : move(slot))}
                   className="group relative block aspect-[9/16] w-full cursor-pointer overflow-hidden bg-foreground"
                 >
                   <CoverArt video={video} eager={near} badges={front} />
@@ -157,7 +159,7 @@ export function VideoCarousel({ videos, children }: { videos: Video[]; children:
           <div className="flex shrink-0 gap-2 max-md:absolute max-md:top-0 max-md:right-0 lg:gap-3">
             <button
               type="button"
-              onClick={() => show(index - 1)}
+              onClick={() => move(-1)}
               className={cn(arrow, 'border-background hover:bg-background hover:text-foreground')}
             >
               <ArrowLeft aria-hidden="true" />
@@ -165,7 +167,7 @@ export function VideoCarousel({ videos, children }: { videos: Video[]; children:
             </button>
             <button
               type="button"
-              onClick={() => show(index + 1)}
+              onClick={() => move(1)}
               className={cn(arrow, 'border-mango bg-mango text-foreground hover:border-background hover:bg-background')}
             >
               <ArrowRight aria-hidden="true" />
@@ -175,7 +177,7 @@ export function VideoCarousel({ videos, children }: { videos: Video[]; children:
         </div>
 
         <p aria-live="polite" className="sr-only">
-          {moved && `${current.title}, video ${index + 1} of ${count}`}
+          {lastStep !== 0 && `${current.title}, video ${index + 1} of ${count}`}
         </p>
       </div>
 
