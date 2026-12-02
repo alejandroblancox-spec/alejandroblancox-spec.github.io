@@ -1,26 +1,82 @@
+import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { LazyMotion, domAnimation } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
-import { Funnel } from '@/components/funnel'
-import { Handoff, Path } from '@/components/path'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { LinkButton } from '@/components/link-button'
 import { NameReveal, Reveal } from '@/components/motion'
 import { VideoCarousel } from '@/components/video-carousel'
 import { VideoCover } from '@/components/video-player'
-import { aiSkills, experience, site, skills, software } from '@/content'
-import { videos, yauca } from '@/videos'
+import { site } from '@/content'
+import { about, background, contact, expertise, hero, perspective, projects, technology, work, writing } from '@/copy'
+import type { Project } from '@/copy'
+import { videos } from '@/videos'
 
 const photoSizes = '(min-width: 768px) 42vw, 100vw'
 const srcSet = (ext: string) => [480, 800, 1120].map((w) => `${site.photo(w, ext)} ${w}w`).join(', ')
+const videoById = (id: string) => videos.find((v) => v.id === id)
+
+const nav = [
+  ['Work', '#work'],
+  ['Expertise', '#expertise'],
+  ['Writing', '#writing'],
+  ['About', '#about'],
+]
+
+// Project pages live at #/work/<slug>. Any other hash is a section on the homepage.
+function useRoute() {
+  const [hash, setHash] = useState(() => window.location.hash)
+  useEffect(() => {
+    const update = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', update)
+    return () => window.removeEventListener('hashchange', update)
+  }, [])
+  return hash
+}
+
+function Eyebrow({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <p className={`text-sm font-bold tracking-[0.08em] uppercase ${className}`}>{children}</p>
+}
+
+function SectionHead({ eyebrow, title, id, tone = 'text-muted-foreground' }: { eyebrow: string; title: string; id: string; tone?: string }) {
+  return (
+    <Reveal>
+      <Eyebrow className={tone}>{eyebrow}</Eyebrow>
+      <h2 id={id} className="display mt-3 max-w-[18ch] text-[clamp(2.4rem,min(5.4vw,10svh),5rem)]">{title}</h2>
+    </Reveal>
+  )
+}
+
+function Prose({ paragraphs, className = '' }: { paragraphs: string[]; className?: string }) {
+  return (
+    <div className={`max-w-[62ch] space-y-4 font-serif text-[1.18rem] leading-[1.5] ${className}`}>
+      {paragraphs.map((p) => <p key={p}>{p}</p>)}
+    </div>
+  )
+}
+
+function TextLink({ href, children, external = false }: { href: string; children: ReactNode; external?: boolean }) {
+  return (
+    <a
+      href={href}
+      {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+      className="inline-flex min-h-11 items-center gap-1.5 font-semibold underline decoration-2 underline-offset-4 hover:decoration-mango"
+    >
+      {children}
+      {external ? <ArrowUpRight aria-hidden="true" size={18} /> : <ArrowRight aria-hidden="true" size={18} />}
+      {external && <span className="sr-only">(opens in a new tab)</span>}
+    </a>
+  )
+}
 
 function Header() {
   return (
-    <header className="gutter absolute inset-x-0 top-0 z-10 flex h-16 items-center md:right-[42%]">
-      <nav aria-label="Main" className="flex gap-4 text-[0.95rem] font-semibold sm:gap-6">
-        <a className="py-3 underline-offset-4 hover:underline" href="#work">Work</a>
-        <a className="py-3 underline-offset-4 hover:underline" href="#videos">Videos</a>
-        <a className="py-3 underline-offset-4 hover:underline" href="#experience">Experience</a>
-        <a className="py-3 underline-offset-4 hover:underline" href="#contact">Contact</a>
+    <header className="gutter absolute inset-x-0 top-0 z-10 flex h-16 items-center justify-between gap-4 md:right-[42%]">
+      <a href="#top" className="font-bold whitespace-nowrap max-sm:hidden">Alejandro Blanco</a>
+      <nav aria-label="Main" className="flex items-center gap-4 text-[0.95rem] font-semibold sm:gap-5">
+        {nav.map(([label, href]) => (
+          <a key={href} className="py-3 underline-offset-4 hover:underline" href={href}>{label}</a>
+        ))}
+        <a href="#contact" className="border-2 border-foreground px-3 py-1.5 transition-colors hover:bg-mango max-lg:hidden">Get in touch</a>
       </nav>
     </header>
   )
@@ -28,19 +84,25 @@ function Header() {
 
 function Hero() {
   return (
-    <section aria-labelledby="name" className="relative flex min-h-svh flex-col max-md:snap-start md:min-h-0 md:grid md:grid-cols-[58fr_42fr]">
-      <div className="gutter flex min-w-0 flex-col justify-end md:max-lg:justify-center pt-18 pb-7 md:pt-16 md:pb-[3.5svh]">
-        <h1 id="name" className="display text-[min(10rem,calc((100vw-2*var(--gutter))/4.3))] uppercase md:text-[min(13rem,calc(32svh-5.75rem),calc((58vw-2*var(--gutter))/4.3))]">
+    <section id="top" aria-labelledby="name" className="relative flex min-h-svh snap-start flex-col md:grid md:grid-cols-[58fr_42fr]">
+      <div className="gutter flex min-w-0 flex-col justify-end pt-20 pb-8 md:justify-center md:pb-[4svh]">
+        <Eyebrow className="text-muted-foreground">{hero.eyebrow}</Eyebrow>
+        <h1 id="name" className="display mt-3 text-[min(8rem,calc((100vw-2*var(--gutter))/4.3))] uppercase md:text-[min(9rem,20svh,calc((58vw-2*var(--gutter))/4.3))]">
           <NameReveal lines={['Alejandro', 'Blanco']} />
         </h1>
-        <p className="mt-5 max-w-[36ch] text-balance font-serif text-[1.35rem] leading-[1.25] md:mt-[2.4svh] md:text-[clamp(1.2rem,min(2.1vw,3.4svh),1.9rem)]">
-          Stories that get attention, campaigns that turn it into customers, systems that make it repeat. Bilingual, based in Miami.
+        <p className="mt-5 max-w-[24ch] font-serif text-[clamp(1.5rem,min(2.6vw,4.4svh),2.4rem)] leading-[1.15] md:mt-[2.2svh]">{hero.headline}</p>
+        <p className="mt-4 max-w-[60ch] font-serif text-[1.08rem] leading-snug md:mt-[1.8svh]">
+          {hero.intro} {hero.approach}
         </p>
-        <div className="mt-5 md:mt-[2.6svh]">
-          <LinkButton href="#contact">Contact</LinkButton>
+        <div className="mt-5 flex flex-wrap items-center gap-3 md:mt-[2.6svh]">
+          <LinkButton href="#work">View my work</LinkButton>
+          <a href="#contact" className="inline-flex min-h-12 items-center border-2 border-foreground px-5 font-semibold transition-colors hover:bg-mango">
+            Get in touch
+          </a>
         </div>
+        <p className="mt-4 text-sm font-semibold text-muted-foreground md:mt-[2.2svh]">{hero.location}</p>
       </div>
-      <picture className="relative block min-h-44 flex-1 md:absolute md:inset-y-0 md:right-0 md:min-h-0 md:w-[42%]">
+      <picture className="relative block min-h-72 flex-1 md:absolute md:inset-y-0 md:right-0 md:min-h-0 md:w-[42%]">
         <source type="image/avif" srcSet={srcSet('avif')} sizes={photoSizes} />
         <source type="image/webp" srcSet={srcSet('webp')} sizes={photoSizes} />
         <img
@@ -58,146 +120,89 @@ function Hero() {
   )
 }
 
-function Figure({ value, label, children }: { value: ReactNode; label: string; children: ReactNode }) {
+function TwoColumn({ id, head, children, className = '' }: { id?: string; head: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <div className="border-t-2 border-foreground py-[2.2svh] md:border-t-0 md:border-l-2 md:py-1 md:pl-5">
-      <dt className="text-lg font-semibold lg:text-base">{label}</dt>
-      <dd>
-        <span className="display block py-2 text-[clamp(4rem,11svh,5.5rem)] tabular-nums lg:text-[clamp(3.5rem,10svh,7rem)]">{value}</span>
-        <span className="block max-w-[44ch] font-serif text-lg leading-snug lg:text-base lg:leading-snug">{children}</span>
-      </dd>
-    </div>
-  )
-}
-
-function Numbers() {
-  return (
-    <section aria-labelledby="results" className="gutter bg-mango max-md:panel max-md:snap-start md:py-[2.6svh]">
-      <h2 id="results" className="sr-only">Results</h2>
-      <dl className="grid md:grid-cols-3 md:gap-8">
-        <Figure value="67.8K" label="Attention: views on one reel">
-          One real story for a Wynwood food truck.
-        </Figure>
-        <Figure value="6.9M+" label="Reach: video views for one business">
-          Across its TikTok and Instagram, with content and video led since 2024.
-        </Figure>
-        <Figure value="~60" label="Customers: qualified leads a month">
-          From campaigns built around that content.
-        </Figure>
-      </dl>
+    <section id={id} className={`gutter panel snap-start ${className}`}>
+      <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+        {head}
+        <Reveal className="lg:pt-10">{children}</Reveal>
+      </div>
     </section>
   )
 }
 
-function TextLink({ href, children }: { href: string; children: ReactNode }) {
+function Perspective() {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className="inline-flex min-h-11 items-center gap-1 font-semibold underline decoration-2 underline-offset-4 hover:decoration-mango"
-    >
-      {children} <ArrowUpRight aria-hidden="true" size={18} />
-      <span className="sr-only">(opens in a new tab)</span>
-    </a>
+    <TwoColumn className="border-t border-border bg-white" head={<SectionHead eyebrow={perspective.eyebrow} title={perspective.title} id="perspective-title" />}>
+      <Prose paragraphs={perspective.paragraphs} />
+    </TwoColumn>
   )
 }
 
-function Yauca() {
+function Expertise() {
   return (
-    <article aria-labelledby="yauca" className="panel snap-start bg-foreground text-background max-md:py-0">
-      <div className="gutter grid gap-x-14 gap-y-6 md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[auto_1fr] xl:gap-x-20">
-        <div className="flex flex-col justify-center gap-5 max-md:min-h-svh md:contents">
-        <Reveal className="md:self-end">
-          <Path current={0} />
-          <p className="mt-4 font-semibold text-mango">Yauca, a food truck in Wynwood</p>
-          <h3 id="yauca" className="display mt-2 text-[clamp(3rem,min(6.4vw,12svh),6.5rem)]">Find the real story</h3>
-        </Reveal>
-        <Reveal className="w-[min(100%,calc(64svh*9/16))] md:col-start-1 md:row-span-2 md:row-start-1 md:w-[16rem] md:self-center lg:w-[calc(min(78svh,46rem)*9/16)]">
-          <VideoCover video={yauca} eager />
-        </Reveal>
+    <section id="expertise" aria-labelledby="expertise-title" className="gutter panel snap-start bg-foreground text-background">
+      <SectionHead eyebrow={expertise.eyebrow} title={expertise.title} id="expertise-title" tone="text-mango" />
+      <p className="mt-4 max-w-[62ch] font-serif text-[1.15rem] leading-snug text-background/85">{expertise.intro}</p>
+      <ol className="mt-8 grid gap-8 lg:mt-[4svh] lg:grid-cols-3 lg:gap-10">
+        {expertise.stages.map((stage, i) => (
+          <li key={stage.name} className="border-t-4 border-mango pt-4">
+            <p className="font-bold text-mango">0{i + 1} {stage.name}</p>
+            <h3 className="display mt-2 text-[clamp(1.7rem,2.4vw,2.3rem)]">{stage.title}</h3>
+            <p className="mt-3 font-serif text-[1.05rem] leading-[1.45] text-background/85">{stage.text}</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {stage.items.map((item) => (
+                <li key={item} className="border border-background/30 px-2.5 py-1 text-sm">{item}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const video = project.videos?.[0] ? videoById(project.videos[0]) : undefined
+  const result = project.results?.[0]
+  return (
+    <Reveal className="h-full">
+      <article aria-labelledby={`card-${project.slug}`} className="grid h-full gap-5 border-t-4 border-foreground pt-5 sm:grid-cols-[1fr_auto]">
+        <div className="flex flex-col">
+          <p className="font-bold">0{index + 1} {project.name}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{project.tags}</p>
+          <h3 id={`card-${project.slug}`} className="display mt-3 text-[clamp(1.9rem,2.8vw,2.8rem)]">{project.headline}</h3>
+          <p className="mt-3 max-w-[48ch] font-serif text-[1.08rem] leading-snug">{project.summary}</p>
+          {result && (
+            <p className="mt-4 flex items-baseline gap-3">
+              <span className="display text-[2.6rem]">{result.value}</span>
+              <span className="max-w-[28ch] text-sm leading-snug font-semibold">{result.label}</span>
+            </p>
+          )}
+          <div className="mt-auto pt-4">
+            <TextLink href={`#/work/${project.slug}`}>{project.cta}</TextLink>
+          </div>
         </div>
-        <Reveal className="max-md:flex max-md:min-h-svh max-md:snap-start max-md:flex-col max-md:justify-center max-md:py-6">
-          <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-x-12">
-            <div className="max-w-[58ch] space-y-3 font-serif text-[1.15rem] leading-[1.42] lg:text-[1.1rem]">
-              <p>
-                The truck needed more people at its window. The reel was built around the family behind it and the recipes
-                they brought to Miami, because people connect with people.
-              </p>
-              <p>It was written for two audiences at once: Miami locals and anyone looking for Peruvian food.</p>
-              <p className="font-sans text-base text-background/80">Scripted, filmed and edited.</p>
-            </div>
-            <p>
-              <span className="display block text-[clamp(4.5rem,min(7vw,13svh),7rem)] text-mango">67.8K</span>
-              <span className="mt-2 block text-xl font-bold">views across Instagram and TikTok</span>
-            </p>
+        {video && (
+          <div className="w-36 max-sm:hidden lg:w-40">
+            <VideoCover video={video} />
           </div>
-          <Handoff className="mt-7 border-mango text-mango lg:mt-[5svh]">
-            A story gets attention. Next: turning that attention into customers.
-          </Handoff>
-        </Reveal>
-      </div>
-    </article>
-  )
-}
-
-function PeaceOfMind() {
-  const after = [
-    ['6.9M+', 'video views', 'Across its TikTok and Instagram.'],
-    ['~60', 'qualified leads a month', 'From campaigns built around its own videos.'],
-  ]
-  return (
-    <article aria-labelledby="peace-of-mind" className="snap-start md:grid md:min-h-svh md:grid-cols-[64fr_36fr]">
-      <div className="gutter panel">
-        <Reveal>
-          <Path current={1} />
-          <p className="mt-4 font-semibold text-muted-foreground">Peace of Mind Wellness</p>
-          <h3 id="peace-of-mind" className="display mt-2 text-[clamp(2.8rem,min(5vw,10svh),5.5rem)]">
-            Turn attention into customers
-          </h3>
-        </Reveal>
-        <Reveal className="mt-6 grid gap-5 lg:mt-[3.5svh]">
-          <div className="border-l-4 border-border pl-4">
-            <p className="text-sm font-bold tracking-wide text-muted-foreground uppercase">Before</p>
-            <p className="mt-1 font-serif text-[1.3rem] leading-snug lg:text-[1.45rem]">
-              A local business with very little online presence, adding new services.
-            </p>
-          </div>
-          <div className="max-w-[58ch] space-y-2 font-serif text-[1.15rem] leading-[1.42] lg:text-[1.1rem]">
-            <p>
-              The same storytelling introduced the new services. Campaigns turned viewers into qualified leads, and each
-              campaign’s results decided what got made next.
-            </p>
-            <p className="font-sans text-base text-muted-foreground">Content strategy, video production and campaigns.</p>
-          </div>
-        </Reveal>
-        <Reveal className="mt-7 lg:mt-[5svh]">
-          <Handoff className="border-foreground">It worked for one business. Next: a system any business can use.</Handoff>
-        </Reveal>
-      </div>
-      <div className="gutter panel bg-mango max-md:snap-start md:px-[clamp(1.5rem,3vw,3.5rem)]">
-        <p className="text-sm font-bold tracking-wide uppercase">After</p>
-        <dl className="mt-3 grid gap-[4svh]">
-          {after.map(([value, label, text]) => (
-            <div key={label} className="flex flex-col border-t-2 border-foreground pt-4">
-              <dt className="order-2 mt-2 text-xl font-bold">{label}</dt>
-              <dd className="display order-1 text-[clamp(4.5rem,min(8.5vw,17svh),9rem)]">{value}</dd>
-              <dd className="order-3 mt-1 font-serif text-[1.15rem] leading-snug">{text}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </article>
+        )}
+      </article>
+    </Reveal>
   )
 }
 
 function Work() {
   return (
-    <section id="work" aria-labelledby="work-title">
-      <h2 id="work-title" className="sr-only">Work</h2>
-      <Yauca />
-      <PeaceOfMind />
-      <Funnel />
+    <section id="work" aria-labelledby="work-title" className="gutter panel snap-start">
+      <div className="grid gap-4 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-16">
+        <SectionHead eyebrow={work.eyebrow} title={work.title} id="work-title" />
+        <p className="max-w-[52ch] font-serif text-[1.15rem] leading-snug">{work.intro}</p>
+      </div>
+      <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-x-12 lg:mt-[4svh]">
+        {projects.map((project, i) => <ProjectCard key={project.slug} project={project} index={i} />)}
+      </div>
     </section>
   )
 }
@@ -207,119 +212,97 @@ function Videos() {
     <section id="videos" aria-labelledby="videos-title" className="panel snap-start overflow-clip bg-foreground text-background">
       <VideoCarousel videos={videos}>
         <h2 id="videos-title" className="display text-[clamp(3.5rem,min(9vw,15svh),8rem)]">Videos</h2>
-        <p className="mt-3 font-serif text-[1.05rem] leading-snug md:text-[1.25rem]">The content behind every round: food stories, brand films and AI video.</p>
+        <p className="mt-3 font-serif text-[1.05rem] leading-snug md:text-[1.25rem]">Food stories, brand films and AI video.</p>
       </VideoCarousel>
     </section>
   )
 }
 
-const hatsSizes = '(min-width: 1280px) 29vw, 100vw'
-const hatsSrcSet = (ext: string) => [480, 800, 920].map((w) => `${site.hats(w, ext)} ${w}w`).join(', ')
-
-function Experience() {
+function Writing() {
   return (
-    <section
-      id="experience"
-      aria-labelledby="experience-title"
-      className="relative snap-start border-t border-border bg-white md:gutter md:panel xl:[--hats:min(29vw,50svh)] xl:pr-[calc(var(--hats)+var(--gutter))]"
-    >
-      {/* Phones: the photo fills one screen behind the heading. Wide screens: a full-height column. Hidden in between. */}
-      <div className="relative max-md:h-svh md:contents">
-        <picture className="absolute inset-0 md:max-xl:hidden xl:left-auto xl:w-(--hats)">
-          <source type="image/avif" srcSet={hatsSrcSet('avif')} sizes={hatsSizes} />
-          <img
-            src={site.hats(800, 'webp')}
-            srcSet={hatsSrcSet('webp')}
-            sizes={hatsSizes}
-            width={920}
-            height={1636}
-            loading="lazy"
-            decoding="async"
-            alt="Two people in large orange hats and white overalls walking toward the camera on a city sidewalk"
-            className="h-full w-full object-cover object-[45%_62%]"
-          />
-        </picture>
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-foreground via-foreground/75 to-transparent md:hidden" />
-        <h2
-          id="experience-title"
-          className="display text-[clamp(3rem,min(6vw,9svh),5rem)] max-md:gutter max-md:absolute max-md:bottom-8 max-md:text-[4rem] max-md:text-background"
-        >
-          Experience
-        </h2>
+    <section id="writing" aria-labelledby="writing-title" className="gutter panel snap-start bg-mango">
+      <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+        <SectionHead eyebrow={writing.eyebrow} title={writing.title} id="writing-title" tone="text-foreground/70" />
+        <Reveal className="lg:pt-10">
+          <Prose paragraphs={writing.paragraphs} />
+        </Reveal>
       </div>
-      <p className="max-w-[60ch] font-serif text-[1.15rem] leading-snug max-md:gutter max-md:pt-8 md:mt-2 lg:text-[1.25rem]">
-        Each piece came from real work: hospitality first, then stories at TruFace, growth at Peace of Mind and systems at INVEXA.
-      </p>
-      <ol className="max-md:gutter max-md:snap-start max-md:py-8 md:mt-5 lg:mt-[3svh]">
-        {experience.map((job) => (
-          <li key={job.company} className="grid gap-x-10 gap-y-1 border-t border-border py-3.5 md:grid-cols-[9rem_1fr_1.4fr] xl:grid-cols-[7.5rem_1fr_1.4fr] xl:gap-x-6 xl:py-[min(0.75rem,1.2svh)]">
+      <div className="mt-10 grid gap-8 md:grid-cols-2 lg:mt-[4svh]">
+        {writing.categories.map((c) => (
+          <div key={c.name} className="border-t-2 border-foreground pt-4">
+            <h3 className="text-xl font-bold">{c.name}</h3>
+            <p className="mt-2 max-w-[46ch] font-serif text-[1.08rem] leading-snug">{c.text}</p>
+            <div className="mt-2"><TextLink href={c.link.href}>{c.link.label}</TextLink></div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Technology() {
+  return (
+    <section aria-labelledby="technology-title" className="gutter panel snap-start bg-white">
+      <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+        <div>
+          <SectionHead eyebrow={technology.eyebrow} title={technology.title} id="technology-title" />
+          <Prose paragraphs={technology.paragraphs} className="mt-5 text-[1.1rem]" />
+        </div>
+        <dl className="border-t-4 border-foreground lg:mt-10">
+          {technology.groups.map(({ name, items }) => (
+            <div key={name} className="grid gap-x-6 gap-y-0.5 border-b border-border py-3 sm:grid-cols-[11rem_1fr]">
+              <dt className="font-bold">{name}</dt>
+              <dd className="font-serif text-[1.08rem] leading-snug">{items.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )
+}
+
+function About() {
+  return (
+    <TwoColumn id="about" head={<SectionHead eyebrow={about.eyebrow} title={about.title} id="about-title" />}>
+      <Prose paragraphs={about.paragraphs} />
+    </TwoColumn>
+  )
+}
+
+function Background() {
+  const row = 'grid gap-x-10 gap-y-1 border-t border-border py-4 md:grid-cols-[9rem_1fr_1.4fr] lg:py-[min(1rem,1.6svh)]'
+  return (
+    <section aria-labelledby="background-title" className="gutter panel snap-start border-t border-border bg-white">
+      <SectionHead eyebrow={background.eyebrow} title={background.title} id="background-title" />
+      <ol className="mt-6 lg:mt-[3svh]">
+        {background.jobs.map((job) => (
+          <li key={job.company} className={row}>
             <p className="text-muted-foreground">{job.dates}</p>
             <div>
               <h3 className="text-xl leading-tight font-bold">{job.title}</h3>
               <p className="mt-1">{job.company}</p>
             </div>
-            <p className="max-w-[66ch] font-serif text-[1.08rem] leading-[1.38]">{job.text}</p>
+            <p className="max-w-[60ch] font-serif text-[1.08rem] leading-[1.4]">{job.text}</p>
           </li>
         ))}
-        <li className="grid gap-x-10 gap-y-1 border-t border-border py-3.5 md:grid-cols-[9rem_1fr_1.4fr] xl:grid-cols-[7.5rem_1fr_1.4fr] xl:gap-x-6 xl:py-[min(0.75rem,1.2svh)]">
+        <li className={row}>
           <p className="text-muted-foreground">Education</p>
           <div>
-            <h3 className="text-xl leading-tight font-bold">B.A. in Hospitality Management</h3>
-            <p className="mt-1">Florida International University</p>
+            <h3 className="text-xl leading-tight font-bold">{background.education.title}</h3>
+            <p className="mt-1">{background.education.school}</p>
           </div>
+          <p className="max-w-[60ch] font-serif text-[1.08rem] leading-[1.4]">{background.education.text}</p>
         </li>
-        <li className="grid gap-x-10 gap-y-1 border-y border-border py-3.5 md:grid-cols-[9rem_1fr_1.4fr] xl:grid-cols-[7.5rem_1fr_1.4fr] xl:gap-x-6 xl:py-[min(0.75rem,1.2svh)]">
+        <li className={`${row} border-b`}>
           <p className="text-muted-foreground">Certificates, 2026</p>
-          <div>
-            <h3 className="text-xl leading-tight font-bold">Claude 101</h3>
-            <p className="mt-1">Anthropic</p>
-          </div>
-          <div>
-            <h3 className="text-xl leading-tight font-bold">AI Creation: First Steps</h3>
-            <p className="mt-1">Higgsfield Academy</p>
-          </div>
+          {background.certificates.map((c) => (
+            <div key={c.title}>
+              <h3 className="text-xl leading-tight font-bold">{c.title}</h3>
+              <p className="mt-1">{c.issuer}</p>
+            </div>
+          ))}
         </li>
       </ol>
-    </section>
-  )
-}
-
-function Skills() {
-  return (
-    <section aria-labelledby="skills-title" className="gutter panel snap-start border-t border-border bg-white">
-      <h2 id="skills-title" className="display text-[clamp(3rem,min(6vw,9svh),5rem)]">Skills</h2>
-      <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-5 lg:mt-[2.5svh] lg:grid-cols-5">
-        {skills.map(({ group, items }) => (
-          <div key={group}>
-            <h3 className="text-lg font-bold">{group}</h3>
-            <ul className="mt-1 font-serif text-[1.08rem] leading-[1.45]">
-              {items.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <div className="mt-4 grid gap-7 max-lg:snap-start max-lg:pt-6 lg:mt-[3.5svh] lg:grid-cols-[2fr_3fr] lg:gap-16">
-        <div>
-          <h2 className="display text-[clamp(2.4rem,min(4vw,6.5svh),3.4rem)]">AI skills</h2>
-          <ul className="mt-3 border-t-4 border-mango">
-            {aiSkills.map((item) => (
-              <li key={item} className="border-b border-border py-2 font-serif text-[1.08rem] leading-snug">{item}</li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="display text-[clamp(2.4rem,min(4vw,6.5svh),3.4rem)]">Software</h2>
-          <dl className="mt-3 border-t-4 border-foreground">
-            {software.map(({ group, items }) => (
-              <div key={group} className="grid gap-x-6 gap-y-0.5 border-b border-border py-2 sm:grid-cols-[11rem_1fr]">
-                <dt className="font-bold">{group}</dt>
-                <dd className="font-serif text-[1.08rem] leading-snug">{items.join(', ')}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
-      <p className="mt-5 font-serif text-[1.08rem]"><strong className="font-sans">Languages:</strong> English and Spanish</p>
     </section>
   )
 }
@@ -327,39 +310,124 @@ function Skills() {
 function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="gutter panel snap-start bg-mango">
-      <h2 id="contact-title" className="display text-[clamp(4rem,11vw,10rem)]">Let’s talk</h2>
+      <Eyebrow className="text-foreground/70">{contact.eyebrow}</Eyebrow>
+      <h2 id="contact-title" className="display mt-3 max-w-[16ch] text-[clamp(2.8rem,7vw,6.5rem)]">{contact.title}</h2>
+      <Prose paragraphs={contact.paragraphs} className="mt-6" />
       <p className="mt-8">
         <a
           href={`mailto:${site.email}`}
-          className="inline-block py-2 text-[clamp(1.1rem,3.6vw,3rem)] font-semibold tracking-tight underline decoration-2 underline-offset-[0.2em] hover:decoration-4"
+          className="inline-block py-2 text-[clamp(1.1rem,3.4vw,2.6rem)] font-semibold tracking-tight underline decoration-2 underline-offset-[0.2em] hover:decoration-4"
         >
           {site.email}
         </a>
       </p>
-      <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-        <TextLink href={site.linkedin}>LinkedIn</TextLink>
-        <TextLink href={site.instagram}>Instagram</TextLink>
+      <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <LinkButton href={`mailto:${site.email}`}>Get in touch</LinkButton>
+        <TextLink href={site.linkedin} external>LinkedIn</TextLink>
       </div>
+      <p className="mt-6 font-semibold">Miami, Florida · English &amp; Spanish</p>
     </section>
   )
 }
 
+function Footer() {
+  return (
+    <footer className="gutter bg-foreground py-8 text-background">
+      <p className="font-bold">Alejandro Blanco</p>
+      <p className="mt-1 text-sm text-background/80">Marketing · Creative strategy · Brand communication. Based in Miami, Florida.</p>
+      <p className="mt-3 text-sm text-background/60">© 2026 Alejandro Blanco</p>
+    </footer>
+  )
+}
+
+function ProjectPage({ project }: { project: Project }) {
+  const index = projects.indexOf(project)
+  const next = projects[(index + 1) % projects.length]
+  const media = (project.videos ?? []).map(videoById).filter((v) => v !== undefined)
+  return (
+    <article aria-labelledby="project-title" className="gutter pt-24 pb-16">
+      <a href="#work" className="inline-flex min-h-11 items-center gap-1.5 font-semibold underline underline-offset-4">
+        <ArrowLeft aria-hidden="true" size={18} /> All work
+      </a>
+      <div className="mt-6 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+        <div>
+          <p className="font-bold">{project.name}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{project.tags}</p>
+          <h1 id="project-title" className="display mt-4 max-w-[18ch] text-[clamp(2.6rem,6vw,5.5rem)]">{project.headline}</h1>
+          <Prose paragraphs={project.body} className="mt-8" />
+        </div>
+        <aside className="grid content-start gap-8">
+          {media.map((video) => (
+            <div key={video.id} className="w-[min(100%,18rem)]">
+              <VideoCover video={video} />
+            </div>
+          ))}
+          {project.results && (
+            <div className="bg-mango p-6">
+              <h2 className="text-sm font-bold tracking-[0.08em] uppercase">Results</h2>
+              <dl className="mt-3 grid gap-5">
+                {project.results.map((r) => (
+                  <div key={r.value} className="flex flex-col border-t-2 border-foreground pt-3">
+                    <dt className="order-2 mt-1 leading-snug font-semibold">{r.label}</dt>
+                    <dd className="display order-1 text-[3.5rem]">{r.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+          <div>
+            <h2 className="text-sm font-bold tracking-[0.08em] uppercase">Selected contribution</h2>
+            <ul className="mt-3 border-t-2 border-foreground">
+              {project.contribution.map((item) => (
+                <li key={item} className="border-b border-border py-2 font-serif text-[1.08rem]">{item}</li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      </div>
+      <div className="mt-16 border-t-4 border-foreground pt-6">
+        <p className="text-sm font-bold tracking-[0.08em] text-muted-foreground uppercase">Next project</p>
+        <a href={`#/work/${next.slug}`} className="display mt-2 inline-flex items-center gap-3 text-[clamp(1.8rem,4vw,3.2rem)] hover:underline">
+          {next.headline} <ArrowRight aria-hidden="true" size={36} className="shrink-0" />
+        </a>
+      </div>
+    </article>
+  )
+}
+
 export default function App() {
+  const route = useRoute()
+  const project = route.startsWith('#/work/') ? projects.find((p) => `#/work/${p.slug}` === route) : undefined
+
+  // Project pages open at the top. Section links from a project page land on that section of the homepage.
+  useEffect(() => {
+    if (project) window.scrollTo({ top: 0, behavior: 'instant' })
+    else if (route.length > 1 && !route.startsWith('#/')) document.getElementById(route.slice(1))?.scrollIntoView({ behavior: 'instant' })
+  }, [project, route])
+
   return (
     <LazyMotion features={domAnimation} strict>
       <a href="#main" className="sr-only z-20 bg-foreground p-3 text-background focus:not-sr-only focus:absolute">Skip to content</a>
       <Header />
       <main id="main">
-        <div className="md:grid md:min-h-svh md:snap-start md:grid-rows-[1fr_auto]">
-          <Hero />
-          <Numbers />
-        </div>
-        <Work />
-        <Videos />
-        <Experience />
-        <Skills />
-        <Contact />
+        {project ? (
+          <ProjectPage project={project} />
+        ) : (
+          <>
+            <Hero />
+            <Perspective />
+            <Expertise />
+            <Work />
+            <Videos />
+            <Writing />
+            <Technology />
+            <About />
+            <Background />
+            <Contact />
+          </>
+        )}
       </main>
+      <Footer />
     </LazyMotion>
   )
 }
