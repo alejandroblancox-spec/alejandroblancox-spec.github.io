@@ -75,7 +75,7 @@ export function VideoCarousel({ videos, children }: { videos: Video[]; children:
         aria-roledescription="carousel"
         aria-labelledby="videos-title"
         onKeyDown={onKeyDown}
-        className="gutter grid gap-y-5 [--behind:2] [--cover:min(66vw,max(9rem,calc((100svh-20rem)*9/16)))] [--peek:0.17] md:[--behind:3] md:[--cover:min(48vw,calc(62svh*9/16))] md:[--peek:0.3] lg:grid-cols-[auto_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-[clamp(3rem,6vw,7rem)] lg:gap-y-0 lg:[--cover:min(27vw,calc(78svh*9/16))]"
+        className="gutter grid gap-y-5 [--behind:2] [--cover:min(66vw,max(9rem,calc((100svh-20rem)*9/16)))] [--peek:0.17] md:[--behind:3] md:[--cover:min(48vw,calc(62svh*9/16))] md:[--peek:0.3] lg:grid-cols-[auto_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-[clamp(3rem,6vw,7rem)] lg:gap-y-0 lg:[--cover:min(27vw,calc(52svh*9/16))]"
       >
         <div className="lg:col-start-2">{children}</div>
 

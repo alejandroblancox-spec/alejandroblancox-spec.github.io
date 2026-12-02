@@ -12,6 +12,7 @@ import type { Project } from '@/copy'
 import { aiVideos, filmVideos, videos } from '@/videos'
 import { builtPhotos, productPhotos, realismPhotos } from '@/photos'
 import type { Photo } from '@/photos'
+import { logoSrc, logos } from '@/logos'
 
 const photoSizes = '(min-width: 768px) 42vw, 100vw'
 const srcSet = (ext: string) => [480, 800, 1120].map((w) => `${site.photo(w, ext)} ${w}w`).join(', ')
@@ -165,7 +166,7 @@ function Expertise() {
 }
 
 // A project as a picture first: the video still or a big number, with only the name and headline on top
-function ProjectTile({ project, index }: { project: Project; index: number }) {
+function ProjectTile({ project }: { project: Project }) {
   const video = project.videos?.[0] ? videoById(project.videos[0]) : undefined
   const dark = !video && !project.stat
   return (
@@ -186,15 +187,15 @@ function ProjectTile({ project, index }: { project: Project; index: number }) {
         )}
         {!video && project.stat && (
           <span className="mb-auto">
-            <span className="display block text-[clamp(4.5rem,7vw,7.5rem)]">{project.stat.value}</span>
-            <span className="mt-1 block text-lg font-semibold">{project.stat.label}</span>
+            <span className="display block text-[clamp(4rem,6vw,6.5rem)]">{project.stat.value}</span>
+            {project.stat.label && <span className="mt-1 block text-lg font-semibold">{project.stat.label}</span>}
           </span>
         )}
         <span className="relative">
-          <span className="block text-sm font-bold tracking-[0.08em] uppercase opacity-80">0{index + 1} {project.name}</span>
-          <span id={`card-${project.slug}`} className="display mt-2 block text-[clamp(1.9rem,2.6vw,2.7rem)]">{project.headline}</span>
-          <span className="mt-3 inline-flex items-center gap-1.5 font-semibold underline decoration-2 underline-offset-4">
-            {project.cta} <ArrowRight aria-hidden="true" size={18} />
+          <span className="block text-sm font-semibold opacity-80">{project.brand}</span>
+          <span id={`card-${project.slug}`} className="display mt-1.5 flex items-end justify-between gap-3 text-[clamp(1.7rem,2.2vw,2.3rem)]">
+            <span>{project.headline}</span>
+            <ArrowRight aria-hidden="true" size={26} className="mb-1 shrink-0 transition-transform group-hover:translate-x-1" />
           </span>
         </span>
       </a>
@@ -209,8 +210,37 @@ function Work() {
         <SectionHead eyebrow={work.eyebrow} title={work.title} id="work-title" />
       </div>
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:mt-[4svh] lg:grid-cols-4">
-        {projects.map((project, i) => <ProjectTile key={project.slug} project={project} index={i} />)}
+        {projects.map((project) => <ProjectTile key={project.slug} project={project} />)}
       </div>
+    </section>
+  )
+}
+
+// One even wall of logos. Each logo gets the same visual area (wide wordmarks wider, round badges taller),
+// shown in grayscale so the row reads as one piece, with the brand colors on hover.
+function Brands() {
+  return (
+    <section aria-labelledby="brands-title" className="gutter pt-4 pb-[clamp(3rem,9svh,6rem)]">
+      <h2 id="brands-title" className="text-center text-sm font-semibold tracking-[0.18em] text-muted-foreground uppercase">
+        Brands I’ve worked with
+      </h2>
+      <ul className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6">
+        {logos.map((logo) => {
+          const root = Math.sqrt(logo.ratio)
+          return (
+            <li key={logo.name} className="group flex aspect-[2/1] items-center justify-center bg-white">
+              <img
+                src={logoSrc(logo.name)}
+                alt={logo.brand}
+                loading="lazy"
+                decoding="async"
+                style={{ width: `min(82%, ${(root * 34).toFixed(1)}%)`, maxHeight: `${Math.min(64, 66 / root).toFixed(1)}%` }}
+                className="h-auto object-contain opacity-80 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+              />
+            </li>
+          )
+        })}
+      </ul>
     </section>
   )
 }
@@ -286,7 +316,7 @@ function AiPhotography() {
     <JustifiedRow items={photos} ratio={(p) => p.ratio} render={(p, wide) => <PhotoButton photo={p} onOpen={setOpen} wide={wide} />} />
   )
   return (
-    <div className="gutter grid gap-3">
+    <div className="gutter grid gap-3 lg:mx-auto lg:max-w-[min(80rem,calc(100%-2*var(--gutter)),calc((100svh-22rem)*1.58))] lg:px-0">
       {row(realismPhotos)}
       {row(builtPhotos)}
       <Lightbox photo={open} onClose={() => setOpen(null)} />
@@ -298,7 +328,7 @@ function ProductPhotography() {
   const [open, setOpen] = useState<Photo | null>(null)
   return (
     <div className="gutter">
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:mx-auto lg:max-w-[min(80rem,calc((100svh-22rem)*3))] xl:grid-cols-6">
         {productPhotos.map((p) => (
           <li key={p.src}><PhotoButton photo={p} onOpen={setOpen} square /></li>
         ))}
@@ -356,14 +386,14 @@ function Gallery() {
 }
 
 function About() {
-  const row = 'grid gap-x-6 gap-y-0.5 border-t border-border py-3 text-[1.15rem] sm:grid-cols-[1fr_auto] lg:text-[1.25rem]'
+  const row = 'grid gap-x-6 gap-y-0.5 border-t border-border py-2.5 text-[1.1rem] sm:grid-cols-[1fr_auto] lg:text-[1.15rem]'
   return (
     <section id="about" aria-labelledby="about-title" className="gutter panel snap-start border-t border-border bg-white">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-20">
         <div>
           <SectionHead eyebrow={about.eyebrow} title={about.title} id="about-title" />
           <Prose paragraphs={about.paragraphs.slice(2, 3)} className="mt-6" />
-          <picture className="mt-8 hidden aspect-[16/10] overflow-hidden xl:block">
+          <picture className="mt-6 hidden aspect-[2/1] overflow-hidden xl:block">
             <source type="image/avif" srcSet={`${site.hats(800, 'avif')} 800w, ${site.hats(920, 'avif')} 920w`} sizes="40vw" />
             <img src={site.hats(800, 'webp')} width={920} height={1636} loading="lazy" decoding="async" alt="Two people in large orange hats walking toward the camera, from a TruFace Studios shoot" className="h-full w-full object-cover object-[45%_40%]" />
           </picture>
@@ -378,11 +408,11 @@ function About() {
               </li>
             ))}
           </ol>
-          <h3 className="mt-7 text-base font-bold tracking-[0.08em] text-muted-foreground uppercase">Education &amp; certificates</h3>
-          <p className="mt-2 text-[1.15rem] lg:text-[1.25rem]"><span className="font-bold">{background.education.title}</span>, {background.education.school}</p>
-          <p className="mt-1 text-[1.15rem] lg:text-[1.25rem]">{background.certificates.map((c) => `${c.title}, ${c.issuer}`).join(' · ')}</p>
-          <h3 className="mt-7 text-base font-bold tracking-[0.08em] text-muted-foreground uppercase">Tools</h3>
-          <p className="mt-2 text-[1.15rem] leading-snug lg:text-[1.25rem]">{tools.join(' · ')}</p>
+          <h3 className="mt-5 text-base font-bold tracking-[0.08em] text-muted-foreground uppercase">Education &amp; certificates</h3>
+          <p className="mt-2 text-[1.1rem] lg:text-[1.15rem]"><span className="font-bold">{background.education.title}</span>, {background.education.school}</p>
+          <p className="mt-1 text-[1.1rem] lg:text-[1.15rem]">{background.certificates.map((c) => `${c.title}, ${c.issuer}`).join(' · ')}</p>
+          <h3 className="mt-5 text-base font-bold tracking-[0.08em] text-muted-foreground uppercase">Tools</h3>
+          <p className="mt-2 text-[1.1rem] leading-snug lg:text-[1.15rem]">{tools.join(' · ')}</p>
         </Reveal>
       </div>
     </section>
@@ -499,6 +529,7 @@ export default function App() {
           <>
             <Hero />
             <Work />
+            <Brands />
             <Expertise />
             <Gallery />
             <About />

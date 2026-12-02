@@ -64,7 +64,8 @@ export type Project = {
   headline: string
   summary: string
   card: string // one short line for the homepage card
-  stat?: { value: string; label: string } // shown on cards without a video
+  stat?: { value: string; label?: string } // shown on cards without a video
+  brand: string // short name for the homepage tile
   body: string[]
   contribution: string[]
   results?: { value: string; label: string }[]
@@ -88,7 +89,8 @@ export const projects: Project[] = [
     summary:
       'Content built around the questions people ask before they book, connected to campaigns that bring in qualified leads every month.',
     card: 'Content and campaigns that bring in qualified leads every month.',
-    stat: { value: '~60', label: 'qualified leads a month, and 6.9M+ video views' },
+    stat: { value: '~60', label: 'leads a month' },
+    brand: 'Peace of Mind Wellness',
     body: [
       'Healthcare presents a particular communication challenge: people need to understand the services available to them before they feel comfortable taking the next step.',
       'At Peace of Mind Wellness, my work connects educational content, creative production, and marketing performance with the clinic’s patient acquisition objectives.',
@@ -109,6 +111,7 @@ export const projects: Project[] = [
     summary:
       'Bilingual scripts, captions, and campaign content for brands across hospitality, lifestyle, wellness, and consumer products, including campaigns with TikTok LATAM.',
     card: 'Bilingual scripts, shoots, and campaigns, including work with TikTok LATAM.',
+    brand: 'TruFace Studios',
     body: [
       'Co-founding TruFace Studios gave me the opportunity to work closely with businesses across hospitality, lifestyle, wellness, and consumer products.',
       'Each project required understanding a different audience, adapting to a different brand identity, and finding the right way to communicate its value.',
@@ -127,7 +130,8 @@ export const projects: Project[] = [
     summary:
       'Email campaigns, social content, and content calendars for several restaurant brands under one roof.',
     card: 'Email, social, and calendars for several restaurant brands.',
-    stat: { value: 'J&H', label: 'Julia & Henry’s, downtown Miami' },
+    stat: { value: 'J&H' },
+    brand: 'Julia & Henry’s',
     body: [
       'A hospitality destination with several restaurant concepts presents an interesting marketing challenge: each brand needs to communicate its own identity while contributing to the experience of the destination as a whole.',
       'At King Goose Hospitality, I worked on digital communications, email campaigns, and content calendars across multiple restaurant brands at Julia & Henry’s.',
@@ -145,6 +149,7 @@ export const projects: Project[] = [
     summary:
       'A food video built around the people behind a Wynwood food truck, scripted, filmed, and edited from concept to post.',
     card: 'A Wynwood food story, scripted, filmed, and edited.',
+    brand: 'Yauca, Wynwood',
     body: [
       'Living in Miami, I noticed a recurring frustration among people who genuinely enjoy food: a restaurant can look incredible online without delivering an equally memorable experience at the table.',
       'I wanted to approach restaurant recommendations differently. Instead of relying on attractive food shots and generic reactions, I focused on the people behind the businesses, the preparation of the dishes, and the details that make each place worth visiting.',
