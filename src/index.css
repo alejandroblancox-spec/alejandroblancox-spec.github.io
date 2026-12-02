@@ -68,6 +68,7 @@
   user-select: none;
 }
 
+/* Side margins. On wide screens the content stays in one centered column (max 1280px) so every section lines up. */
 @utility gutter {
-  padding-inline: var(--gutter);
+  padding-inline: max(var(--gutter), calc((100% - 80rem) / 2));
 }

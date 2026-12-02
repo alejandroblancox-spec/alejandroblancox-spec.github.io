@@ -29,23 +29,33 @@ export const expertise = {
     {
       name: 'Strategy',
       title: 'Finding the right direction.',
+      short: 'Research the audience and the business to give every idea a clear purpose.',
       text: 'Every project begins with questions. Who are we trying to reach? What do they care about? What is the business trying to achieve? I use research, audience insights, and an understanding of the business to give the creative work a clear purpose.',
       items: ['Marketing strategy', 'Audience and competitive research', 'Brand positioning', 'Campaign development', 'Content strategy', 'Account management'],
     },
     {
       name: 'Creative',
       title: 'Giving the idea a voice.',
+      short: 'Write the copy and produce the content that brings the idea to life.',
       text: 'Once the direction is clear, the challenge is communicating it in a way that feels relevant to the audience and recognizable to the brand. I develop the messaging, write the copy, and produce the content that turns an idea into something people can experience.',
       items: ['Copywriting', 'Brand messaging', 'Scriptwriting', 'Creative direction', 'Video production and editing', 'Social media', 'Email marketing'],
     },
     {
       name: 'Performance',
       title: 'Learning from the response.',
+      short: 'Use the results to see what works and make the next round better.',
       text: 'Publishing a campaign is the beginning of understanding how well it works. I use performance data to see what resonates, where opportunities are being missed, and how the next version can improve.',
       items: ['Paid advertising', 'Lead generation', 'Campaign optimization', 'Performance reporting', 'CRM systems', 'Marketing automation'],
     },
   ],
 }
+
+export const proof = [
+  { value: '6.9M+', label: 'video views on channels where I lead content' },
+  { value: '~60', label: 'qualified leads a month from my campaigns' },
+  { value: '67.8K', label: 'views on one Miami food story' },
+  { value: '5', label: 'brands in campaigns with TikTok LATAM' },
+]
 
 export type Project = {
   slug: string
@@ -53,6 +63,8 @@ export type Project = {
   tags: string
   headline: string
   summary: string
+  card: string // one short line for the homepage card
+  stat?: { value: string; label: string } // shown on cards without a video
   body: string[]
   contribution: string[]
   results?: { value: string; label: string }[]
@@ -75,6 +87,8 @@ export const projects: Project[] = [
     headline: 'Making healthcare marketing more approachable.',
     summary:
       'Content built around the questions people ask before they book, connected to campaigns that bring in qualified leads every month.',
+    card: 'Content and campaigns that bring in qualified leads every month.',
+    stat: { value: '~60', label: 'qualified leads a month, and 6.9M+ video views' },
     body: [
       'Healthcare presents a particular communication challenge: people need to understand the services available to them before they feel comfortable taking the next step.',
       'At Peace of Mind Wellness, my work connects educational content, creative production, and marketing performance with the clinic’s patient acquisition objectives.',
@@ -94,6 +108,7 @@ export const projects: Project[] = [
     headline: 'Different brands. Different voices.',
     summary:
       'Bilingual scripts, captions, and campaign content for brands across hospitality, lifestyle, wellness, and consumer products, including campaigns with TikTok LATAM.',
+    card: 'Bilingual scripts, shoots, and campaigns, including work with TikTok LATAM.',
     body: [
       'Co-founding TruFace Studios gave me the opportunity to work closely with businesses across hospitality, lifestyle, wellness, and consumer products.',
       'Each project required understanding a different audience, adapting to a different brand identity, and finding the right way to communicate its value.',
@@ -111,6 +126,8 @@ export const projects: Project[] = [
     headline: 'One destination. Multiple identities.',
     summary:
       'Email campaigns, social content, and content calendars for several restaurant brands under one roof.',
+    card: 'Email, social, and calendars for several restaurant brands.',
+    stat: { value: 'J&H', label: 'Julia & Henry’s, downtown Miami' },
     body: [
       'A hospitality destination with several restaurant concepts presents an interesting marketing challenge: each brand needs to communicate its own identity while contributing to the experience of the destination as a whole.',
       'At King Goose Hospitality, I worked on digital communications, email campaigns, and content calendars across multiple restaurant brands at Julia & Henry’s.',
@@ -127,6 +144,7 @@ export const projects: Project[] = [
     headline: 'Giving people a reason to keep watching.',
     summary:
       'A food video built around the people behind a Wynwood food truck, scripted, filmed, and edited from concept to post.',
+    card: 'A Wynwood food story, scripted, filmed, and edited.',
     body: [
       'Living in Miami, I noticed a recurring frustration among people who genuinely enjoy food: a restaurant can look incredible online without delivering an equally memorable experience at the table.',
       'I wanted to approach restaurant recommendations differently. Instead of relying on attractive food shots and generic reactions, I focused on the people behind the businesses, the preparation of the dishes, and the details that make each place worth visiting.',
@@ -188,6 +206,8 @@ export const about = {
     'Outside of work, you’ll probably find me discovering a new restaurant, working on a creative project, producing music, or learning about something I didn’t know much about the day before.',
   ],
 }
+
+export const tools = ['CapCut', 'Adobe Premiere', 'Canva', 'Higgsfield', 'Meta Ads Manager', 'GoHighLevel', 'ChatGPT', 'Claude', 'Notion']
 
 export const background = {
   eyebrow: 'Experience & education',

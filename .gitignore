@@ -28,3 +28,6 @@ draft-media
 photos-source
 src/App.css
 src/assets
+
+# Client videos waiting on approval
+src/drafts.ts
