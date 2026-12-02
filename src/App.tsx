@@ -289,7 +289,11 @@ function Experience() {
           </div>
         </li>
         <li className="grid gap-x-10 gap-y-1 border-y border-border py-3.5 md:grid-cols-[9rem_1fr_1.4fr] xl:grid-cols-[7.5rem_1fr_1.4fr] xl:gap-x-6 xl:py-[min(0.75rem,1.2svh)]">
-          <p className="text-muted-foreground">Certificate, 2026</p>
+          <p className="text-muted-foreground">Certificates, 2026</p>
+          <div>
+            <h3 className="text-xl leading-tight font-bold">Claude 101</h3>
+            <p className="mt-1">Anthropic</p>
+          </div>
           <div>
             <h3 className="text-xl leading-tight font-bold">AI Creation: First Steps</h3>
             <p className="mt-1">Higgsfield Academy</p>
