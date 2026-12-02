@@ -7,7 +7,7 @@ import { NameReveal, Reveal } from '@/components/motion'
 import { VideoCarousel } from '@/components/video-carousel'
 import { VideoCover } from '@/components/video-player'
 import { site } from '@/content'
-import { about, background, contact, expertise, hero, perspective, projects, technology, work, writing } from '@/copy'
+import { about, background, contact, expertise, hero, projects, technology, work, writing } from '@/copy'
 import type { Project } from '@/copy'
 import { videos } from '@/videos'
 
@@ -86,15 +86,12 @@ function Hero() {
   return (
     <section id="top" aria-labelledby="name" className="relative flex min-h-svh snap-start flex-col md:grid md:grid-cols-[58fr_42fr]">
       <div className="gutter flex min-w-0 flex-col justify-end pt-20 pb-8 md:justify-center md:pb-[4svh]">
-        <Eyebrow className="text-muted-foreground">{hero.eyebrow}</Eyebrow>
-        <h1 id="name" className="display mt-3 text-[min(8rem,calc((100vw-2*var(--gutter))/4.3))] uppercase md:text-[min(9rem,20svh,calc((58vw-2*var(--gutter))/4.3))]">
+        <h1 id="name" className="display text-[min(8rem,calc((100vw-2*var(--gutter))/4.3))] uppercase md:text-[min(9rem,20svh,calc((58vw-2*var(--gutter))/4.3))]">
           <NameReveal lines={['Alejandro', 'Blanco']} />
         </h1>
         <p className="mt-5 max-w-[24ch] font-serif text-[clamp(1.5rem,min(2.6vw,4.4svh),2.4rem)] leading-[1.15] md:mt-[2.2svh]">{hero.headline}</p>
-        <p className="mt-4 max-w-[60ch] font-serif text-[1.08rem] leading-snug md:mt-[1.8svh]">
-          {hero.intro} {hero.approach}
-        </p>
-        <div className="mt-5 flex flex-wrap items-center gap-3 md:mt-[2.6svh]">
+        <p className="mt-4 max-w-[52ch] font-serif text-[1.1rem] leading-snug md:mt-[2svh]">{hero.intro}</p>
+        <div className="mt-6 flex flex-wrap items-center gap-3 md:mt-[4svh]">
           <LinkButton href="#work">View my work</LinkButton>
           <a href="#contact" className="inline-flex min-h-12 items-center border-2 border-foreground px-5 font-semibold transition-colors hover:bg-mango">
             Get in touch
@@ -131,30 +128,17 @@ function TwoColumn({ id, head, children, className = '' }: { id?: string; head: 
   )
 }
 
-function Perspective() {
-  return (
-    <TwoColumn className="border-t border-border bg-white" head={<SectionHead eyebrow={perspective.eyebrow} title={perspective.title} id="perspective-title" />}>
-      <Prose paragraphs={perspective.paragraphs} />
-    </TwoColumn>
-  )
-}
-
 function Expertise() {
   return (
     <section id="expertise" aria-labelledby="expertise-title" className="gutter panel snap-start bg-foreground text-background">
       <SectionHead eyebrow={expertise.eyebrow} title={expertise.title} id="expertise-title" tone="text-mango" />
       <p className="mt-4 max-w-[62ch] font-serif text-[1.15rem] leading-snug text-background/85">{expertise.intro}</p>
-      <ol className="mt-8 grid gap-8 lg:mt-[4svh] lg:grid-cols-3 lg:gap-10">
+      <ol className="mt-10 grid gap-10 lg:mt-[7svh] lg:grid-cols-3 lg:gap-14">
         {expertise.stages.map((stage, i) => (
           <li key={stage.name} className="border-t-4 border-mango pt-4">
             <p className="font-bold text-mango">0{i + 1} {stage.name}</p>
             <h3 className="display mt-2 text-[clamp(1.7rem,2.4vw,2.3rem)]">{stage.title}</h3>
-            <p className="mt-3 font-serif text-[1.05rem] leading-[1.45] text-background/85">{stage.text}</p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {stage.items.map((item) => (
-                <li key={item} className="border border-background/30 px-2.5 py-1 text-sm">{item}</li>
-              ))}
-            </ul>
+            <p className="mt-3 max-w-[40ch] font-serif text-[1.1rem] leading-[1.45] text-background/85">{stage.text}</p>
           </li>
         ))}
       </ol>
@@ -164,21 +148,13 @@ function Expertise() {
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const video = project.videos?.[0] ? videoById(project.videos[0]) : undefined
-  const result = project.results?.[0]
   return (
     <Reveal className="h-full">
       <article aria-labelledby={`card-${project.slug}`} className="grid h-full gap-5 border-t-4 border-foreground pt-5 sm:grid-cols-[1fr_auto]">
         <div className="flex flex-col">
           <p className="font-bold">0{index + 1} {project.name}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{project.tags}</p>
           <h3 id={`card-${project.slug}`} className="display mt-3 text-[clamp(1.9rem,2.8vw,2.8rem)]">{project.headline}</h3>
           <p className="mt-3 max-w-[48ch] font-serif text-[1.08rem] leading-snug">{project.summary}</p>
-          {result && (
-            <p className="mt-4 flex items-baseline gap-3">
-              <span className="display text-[2.6rem]">{result.value}</span>
-              <span className="max-w-[28ch] text-sm leading-snug font-semibold">{result.label}</span>
-            </p>
-          )}
           <div className="mt-auto pt-4">
             <TextLink href={`#/work/${project.slug}`}>{project.cta}</TextLink>
           </div>
@@ -200,7 +176,7 @@ function Work() {
         <SectionHead eyebrow={work.eyebrow} title={work.title} id="work-title" />
         <p className="max-w-[52ch] font-serif text-[1.15rem] leading-snug">{work.intro}</p>
       </div>
-      <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-x-12 lg:mt-[4svh]">
+      <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-x-16 lg:mt-[6svh]">
         {projects.map((project, i) => <ProjectCard key={project.slug} project={project} index={i} />)}
       </div>
     </section>
@@ -224,7 +200,7 @@ function Writing() {
       <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
         <SectionHead eyebrow={writing.eyebrow} title={writing.title} id="writing-title" tone="text-foreground/70" />
         <Reveal className="lg:pt-10">
-          <Prose paragraphs={writing.paragraphs} />
+          <Prose paragraphs={writing.paragraphs.slice(1, 2)} />
         </Reveal>
       </div>
       <div className="mt-10 grid gap-8 md:grid-cols-2 lg:mt-[4svh]">
@@ -246,7 +222,7 @@ function Technology() {
       <div className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
         <div>
           <SectionHead eyebrow={technology.eyebrow} title={technology.title} id="technology-title" />
-          <Prose paragraphs={technology.paragraphs} className="mt-5 text-[1.1rem]" />
+          <Prose paragraphs={technology.paragraphs.slice(0, 1)} className="mt-5 text-[1.1rem]" />
         </div>
         <dl className="border-t-4 border-foreground lg:mt-10">
           {technology.groups.map(({ name, items }) => (
@@ -264,13 +240,13 @@ function Technology() {
 function About() {
   return (
     <TwoColumn id="about" head={<SectionHead eyebrow={about.eyebrow} title={about.title} id="about-title" />}>
-      <Prose paragraphs={about.paragraphs} />
+      <Prose paragraphs={about.paragraphs.slice(1, 3)} />
     </TwoColumn>
   )
 }
 
 function Background() {
-  const row = 'grid gap-x-10 gap-y-1 border-t border-border py-4 md:grid-cols-[9rem_1fr_1.4fr] lg:py-[min(1rem,1.6svh)]'
+  const row = 'grid gap-x-10 gap-y-1 border-t border-border py-4 md:grid-cols-[11rem_1fr_1fr] lg:py-[min(1.1rem,1.8svh)]'
   return (
     <section aria-labelledby="background-title" className="gutter panel snap-start border-t border-border bg-white">
       <SectionHead eyebrow={background.eyebrow} title={background.title} id="background-title" />
@@ -282,7 +258,6 @@ function Background() {
               <h3 className="text-xl leading-tight font-bold">{job.title}</h3>
               <p className="mt-1">{job.company}</p>
             </div>
-            <p className="max-w-[60ch] font-serif text-[1.08rem] leading-[1.4]">{job.text}</p>
           </li>
         ))}
         <li className={row}>
@@ -291,7 +266,6 @@ function Background() {
             <h3 className="text-xl leading-tight font-bold">{background.education.title}</h3>
             <p className="mt-1">{background.education.school}</p>
           </div>
-          <p className="max-w-[60ch] font-serif text-[1.08rem] leading-[1.4]">{background.education.text}</p>
         </li>
         <li className={`${row} border-b`}>
           <p className="text-muted-foreground">Certificates, 2026</p>
@@ -312,7 +286,7 @@ function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="gutter panel snap-start bg-mango">
       <Eyebrow className="text-foreground/70">{contact.eyebrow}</Eyebrow>
       <h2 id="contact-title" className="display mt-3 max-w-[16ch] text-[clamp(2.8rem,7vw,6.5rem)]">{contact.title}</h2>
-      <Prose paragraphs={contact.paragraphs} className="mt-6" />
+      <Prose paragraphs={contact.paragraphs.slice(1)} className="mt-6" />
       <p className="mt-8">
         <a
           href={`mailto:${site.email}`}
@@ -415,7 +389,6 @@ export default function App() {
         ) : (
           <>
             <Hero />
-            <Perspective />
             <Expertise />
             <Work />
             <Videos />
