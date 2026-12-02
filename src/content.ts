@@ -9,16 +9,16 @@ export const site = {
 }
 
 export const funnel = {
-  label: 'How INVEXA Growth works',
-  title: 'From content to booked appointment',
+  label: '03 A system for many: INVEXA Growth',
+  title: 'From first video to new client',
   intro:
-    'INVEXA Growth helps clinics, spas and other medical businesses bring in patients. Role: building this system and deploying it for clinics and other businesses.',
+    'INVEXA Growth turns that approach into a system for any business that needs clients: story-first content, connected to everything that turns a viewer into a customer.',
   steps: [
     { title: 'Content', text: 'Plan, script and produce original videos.' },
     { title: 'Campaign', text: 'Turn those videos into Meta ad campaigns.' },
     { title: 'Landing page', text: 'Each ad leads to a page about that specific service.' },
     { title: 'AI agents', text: 'Train AI agents on WhatsApp and Instagram to qualify leads.' },
-    { title: 'Appointment', text: 'Qualified leads book through Calendly. Follow-up is automated.' },
+    { title: 'Booking', text: 'Qualified leads book a call or visit through Calendly. Follow-up is automated.' },
     { title: 'Reporting', text: 'Find what worked and use it to improve the campaign.' },
   ],
   loop: 'Results shape the next round',
@@ -29,25 +29,25 @@ export const experience = [
     title: 'Digital Communications & Campaign Lead',
     company: 'INVEXA Growth',
     dates: '2025 to present',
-    text: 'INVEXA helps clinics, spas and other medical businesses bring in patients. Develop its client acquisition system, from video and Meta ads to landing pages, AI lead qualification and appointment routing.',
+    text: 'Build the system that takes businesses from first video to new client.',
   },
   {
     title: 'Clinic Operations & Marketing Manager',
     company: 'Peace of Mind Wellness',
     dates: '2024 to present',
-    text: 'Manage campaigns, content and video production. Oversee clinic operations and patient experience.',
+    text: 'Lead content, video and campaigns, and oversee day-to-day operations and customer experience.',
   },
   {
     title: 'Marketing & Multimedia Strategist',
     company: 'TruFace Studios',
     dates: '2022 to present',
-    text: 'Manage social and video projects from script to publishing and reporting. Directed visuals through Alkimiads and TikTok LATAM for campaigns involving Air Wick, Scotch-Brite, Scotch Tape, SmartBeemo and Royal Prestige.',
+    text: 'Run social and video projects from script to results for hospitality, lifestyle and consumer brands, including campaigns with TikTok LATAM.',
   },
   {
     title: 'Marketing Intern',
     company: 'King Goose Hospitality, Julia & Henry’s',
     dates: '2022',
-    text: 'Managed creative assets, email campaigns, Instagram grids, content calendars and publishing schedules across the venue’s restaurant brands.',
+    text: 'Managed email, Instagram and content calendars across the group’s restaurant brands.',
   },
 ]
 

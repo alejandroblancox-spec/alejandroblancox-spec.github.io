@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { LazyMotion, domAnimation } from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { Funnel } from '@/components/funnel'
 import { LinkButton } from '@/components/link-button'
 import { NameReveal, Reveal } from '@/components/motion'
@@ -33,7 +33,7 @@ function Hero() {
           <NameReveal lines={['Alejandro', 'Blanco']} />
         </h1>
         <p className="mt-5 max-w-[36ch] text-balance font-serif text-[1.35rem] leading-[1.25] md:mt-[2.4svh] md:text-[clamp(1.2rem,min(2.1vw,3.4svh),1.9rem)]">
-          Bilingual marketer in Miami with a hospitality degree, specializing in brand stories, video and campaigns that turn attention into leads.
+          Real stories that get attention, and the systems that turn it into customers. Bilingual marketer in Miami with a hospitality degree.
         </p>
         <div className="mt-5 md:mt-[2.6svh]">
           <LinkButton href="#contact">Contact</LinkButton>
@@ -74,14 +74,14 @@ function Numbers() {
     <section aria-labelledby="results" className="gutter bg-mango max-md:panel max-md:snap-start md:py-[2.6svh]">
       <h2 id="results" className="sr-only">Results</h2>
       <dl className="grid md:grid-cols-3 md:gap-8">
-        <Figure value="6.9M+" label="Video views">
-          On Peace of Mind’s TikTok and Instagram. Role: leading content strategy and video production.
+        <Figure value="67.8K" label="Attention: views on one reel">
+          One real story for a Wynwood food truck.
         </Figure>
-        <Figure value="~60" label="Qualified leads a month">
-          From campaigns managed for Peace of Mind Wellness, on $80/day in Meta ad spend.
+        <Figure value="6.9M+" label="Reach: video views for one business">
+          Across its TikTok and Instagram, with content and video led since 2024.
         </Figure>
-        <Figure value="67.8K" label="Views on one reel">
-          For Yauca, on Instagram and TikTok. Role: scripting, filming and editing.
+        <Figure value="~60" label="Customers: qualified leads a month">
+          From campaigns built around that content.
         </Figure>
       </dl>
     </section>
@@ -111,14 +111,23 @@ function TextLink({ href, children }: { href: string; children: ReactNode }) {
   )
 }
 
+// The line that leads from one case study to the next, so the page reads as one story
+function Bridge({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return (
+    <p className={`flex items-start gap-3 border-t-2 pt-4 text-lg leading-snug font-bold md:text-xl ${className}`}>
+      <ArrowDown aria-hidden="true" size={24} strokeWidth={3} className="mt-0.5 shrink-0" />
+      <span>{children}</span>
+    </p>
+  )
+}
+
 function Yauca() {
-  const stats = [['1,548', 'likes'], ['702', 'saves'], ['752', 'shares']]
   return (
     <article aria-labelledby="yauca" className="panel snap-start bg-foreground text-background max-md:py-0">
       <div className="gutter grid gap-x-14 gap-y-6 md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[auto_1fr] xl:gap-x-20">
         <div className="flex flex-col justify-center gap-5 max-md:min-h-svh md:contents">
         <Reveal className="md:self-end">
-          <p className="font-semibold text-mango">Yauca, organic content</p>
+          <p className="font-semibold text-mango">01 One story: Yauca</p>
           <h3 id="yauca" className="display mt-2 text-[clamp(3rem,min(6.4vw,12svh),6.5rem)]">67.8K views for a Wynwood food truck</h3>
         </Reveal>
         <Reveal className="w-[min(100%,calc(64svh*9/16))] md:col-start-1 md:row-span-2 md:row-start-1 md:w-[16rem] md:self-center lg:w-[calc(min(78svh,46rem)*9/16)]">
@@ -129,38 +138,26 @@ function Yauca() {
           <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-x-12">
             <div className="grid content-start gap-5">
             <Step name="Problem">
-              <p>Yauca needed to bring more people to its food truck.</p>
+              <p>A Peruvian food truck in Wynwood needed more people at its window.</p>
             </Step>
             <Step name="Approach">
               <p>
-                People connect with people, so the reel centers on Renzo and Alfredo, two Peruvian cousins who brought
-                their traditional recipes to Miami.
+                Built the reel around the family behind the truck and the recipes they brought to Miami, because people
+                connect with people. Wrote it for two audiences at once: Miami locals and anyone looking for Peruvian food.
               </p>
-              <p>
-                It speaks to two audiences: people in Miami and people looking for Peruvian food. It opens with a Miami hook
-                and uses Spanish captions, plus hashtags for Peruvian food, Wynwood and Miami food trucks.
-                Role: scripting, filming and editing.
-              </p>
-              <p className="text-base text-background/80">Yauca reached out and provided the meal.</p>
+              <p className="text-base text-background/80">Scripted, filmed and edited.</p>
             </Step>
             </div>
             <Step name="Result">
               <p>
                 <span className="display block text-[clamp(4.5rem,min(7vw,13svh),7rem)] text-mango">67.8K</span>
                 <span className="mt-2 block font-sans text-xl font-bold">views across Instagram and TikTok</span>
-                <span className="block">41.5K on Instagram and 26.3K on TikTok</span>
               </p>
-              <dl className="flex flex-wrap gap-x-8 gap-y-3 pt-1">
-                {stats.map(([value, label]) => (
-                  <div key={label} className="flex flex-col-reverse">
-                    <dt className="text-lg">{label}</dt>
-                    <dd className="display text-[2.6rem]">{value}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="text-base text-background/80">Likes, saves and shares are from TikTok. TikTok numbers checked November 30, 2026.</p>
             </Step>
           </div>
+          <Bridge className="mt-7 border-mango text-mango lg:mt-[5svh]">
+            One reel gets attention. Growing a business takes more than one reel.
+          </Bridge>
         </Reveal>
       </div>
     </article>
@@ -169,33 +166,32 @@ function Yauca() {
 
 function PeaceOfMind() {
   const results = [
-    ['~60', 'qualified leads a month', 'On $80/day in Meta ad spend.'],
-    ['6.9M+', 'video views', 'Across the clinic’s TikTok and Instagram.'],
+    ['6.9M+', 'video views', 'Across its TikTok and Instagram.'],
+    ['~60', 'qualified leads a month', 'From campaigns built around its own videos.'],
   ]
   return (
     <article aria-labelledby="peace-of-mind" className="snap-start md:grid md:min-h-svh md:grid-cols-[64fr_36fr]">
       <div className="gutter panel">
         <Reveal>
-          <p className="font-semibold text-muted-foreground">Peace of Mind Wellness</p>
+          <p className="font-semibold text-muted-foreground">02 One business: Peace of Mind Wellness</p>
           <h3 id="peace-of-mind" className="display mt-2 text-[clamp(2.8rem,min(5vw,10svh),5.5rem)]">
-            From physical therapy clinic to wellness center
+            From almost no online presence to millions of views
           </h3>
-          <p className="mt-3 text-muted-foreground">Clinic Operations &amp; Marketing Manager, 2024 to present</p>
         </Reveal>
         <Reveal className="mt-6 grid gap-5 lg:mt-[3.5svh]">
           <Step name="Problem">
-            <p>Peace of Mind was a physical therapy clinic with very little online presence.</p>
+            <p>A local business with very little online presence, adding new services and ready to grow.</p>
           </Step>
-          <Step name="Role">
+          <Step name="Approach">
             <p>
-              Supported the clinic’s expansion into a wellness center, with services including IV therapy, peptide therapy
-              and hyperbaric oxygen sessions.
+              Used the same storytelling to introduce the new services, then paired it with campaigns that turn
+              viewers into qualified leads. What each campaign teaches shapes the next round of content.
             </p>
-            <p>
-              Lead content strategy and video production. Manage digital campaigns and use the results to improve
-              performance.
-            </p>
+            <p className="text-base text-muted-foreground">Content strategy, video production and campaigns.</p>
           </Step>
+        </Reveal>
+        <Reveal className="mt-7 lg:mt-[5svh]">
+          <Bridge className="border-foreground">What worked here became a system any business can use.</Bridge>
         </Reveal>
       </div>
       <div className="gutter panel bg-mango max-md:snap-start md:px-[clamp(1.5rem,3vw,3.5rem)]">
@@ -219,8 +215,8 @@ function Work() {
     <section id="work" aria-labelledby="work-title">
       <h2 id="work-title" className="sr-only">Work</h2>
       <Yauca />
-      <Funnel />
       <PeaceOfMind />
+      <Funnel />
     </section>
   )
 }
@@ -230,7 +226,7 @@ function Videos() {
     <section id="videos" aria-labelledby="videos-title" className="panel snap-start overflow-clip bg-foreground text-background">
       <VideoCarousel videos={videos}>
         <h2 id="videos-title" className="display text-[clamp(3.5rem,min(9vw,15svh),8rem)]">Videos</h2>
-        <p className="mt-3 font-serif text-[1.05rem] leading-snug md:text-[1.25rem]">Food stories, brand films and AI video.</p>
+        <p className="mt-3 font-serif text-[1.05rem] leading-snug md:text-[1.25rem]">More stories: food, brand films and AI video.</p>
       </VideoCarousel>
     </section>
   )
@@ -270,6 +266,9 @@ function Experience() {
           Experience
         </h2>
       </div>
+      <p className="max-w-[60ch] font-serif text-[1.15rem] leading-snug max-md:gutter max-md:pt-8 md:mt-2 lg:text-[1.25rem]">
+        Started in hospitality, built a creative studio, then learned to turn content into customers.
+      </p>
       <ol className="max-md:gutter max-md:snap-start max-md:py-8 md:mt-5 lg:mt-[3svh]">
         {experience.map((job) => (
           <li key={job.company} className="grid gap-x-10 gap-y-1 border-t border-border py-3.5 md:grid-cols-[9rem_1fr_1.4fr] xl:grid-cols-[7.5rem_1fr_1.4fr] xl:gap-x-6 xl:py-[min(0.75rem,1.2svh)]">
