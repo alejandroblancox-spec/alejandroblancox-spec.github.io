@@ -1,6 +1,7 @@
 import { m, useReducedMotion } from 'framer-motion'
 import { ArrowUp, RotateCcw } from 'lucide-react'
 import { funnel } from '@/content'
+import { Handoff, Path } from '@/components/path'
 
 const list = { hidden: {}, show: { transition: { staggerChildren: 0.22 } } }
 const line = { hidden: { scale: 0 }, show: { scale: 1, transition: { duration: 0.45, ease: 'easeInOut' as const } } }
@@ -10,7 +11,8 @@ export function Funnel() {
 
   return (
     <article id="process" aria-labelledby="funnel" className="gutter panel snap-start bg-white max-md:py-5">
-      <p className="font-semibold text-muted-foreground">{funnel.label}</p>
+      <Path current={2} />
+      <p className="mt-4 font-semibold text-muted-foreground">{funnel.label}</p>
       <h3 id="funnel" className="display mt-2 text-[clamp(2.35rem,min(6.4vw,12svh),6.5rem)] lg:max-w-[22ch]">{funnel.title}</h3>
       <p className="mt-3 max-w-[76ch] font-serif text-[1.1rem] leading-snug lg:mt-4 lg:text-[1.25rem]">{funnel.intro}</p>
 
@@ -61,6 +63,7 @@ export function Funnel() {
         </span>
         {funnel.loop}
       </p>
+      <Handoff className="mt-7 border-foreground lg:mt-[4svh]">{funnel.next}</Handoff>
     </article>
   )
 }

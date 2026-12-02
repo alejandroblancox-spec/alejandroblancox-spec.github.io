@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { LazyMotion, domAnimation } from 'framer-motion'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { Funnel } from '@/components/funnel'
+import { Handoff, Path } from '@/components/path'
 import { LinkButton } from '@/components/link-button'
 import { NameReveal, Reveal } from '@/components/motion'
 import { VideoCarousel } from '@/components/video-carousel'
@@ -33,7 +34,7 @@ function Hero() {
           <NameReveal lines={['Alejandro', 'Blanco']} />
         </h1>
         <p className="mt-5 max-w-[36ch] text-balance font-serif text-[1.35rem] leading-[1.25] md:mt-[2.4svh] md:text-[clamp(1.2rem,min(2.1vw,3.4svh),1.9rem)]">
-          Real stories that get attention, and the systems that turn it into customers. Bilingual marketer in Miami with a hospitality degree.
+          Stories that get attention, campaigns that turn it into customers, systems that make it repeat. Bilingual, based in Miami.
         </p>
         <div className="mt-5 md:mt-[2.6svh]">
           <LinkButton href="#contact">Contact</LinkButton>
@@ -88,15 +89,6 @@ function Numbers() {
   )
 }
 
-function Step({ name, children }: { name: string; children: ReactNode }) {
-  return (
-    <div>
-      <h4 className="text-base font-bold">{name}</h4>
-      <div className="mt-1 max-w-[58ch] space-y-2.5 font-serif text-[1.15rem] leading-[1.42] lg:text-[1.1rem]">{children}</div>
-    </div>
-  )
-}
-
 function TextLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a
@@ -111,24 +103,15 @@ function TextLink({ href, children }: { href: string; children: ReactNode }) {
   )
 }
 
-// The line that leads from one case study to the next, so the page reads as one story
-function Bridge({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return (
-    <p className={`flex items-start gap-3 border-t-2 pt-4 text-lg leading-snug font-bold md:text-xl ${className}`}>
-      <ArrowDown aria-hidden="true" size={24} strokeWidth={3} className="mt-0.5 shrink-0" />
-      <span>{children}</span>
-    </p>
-  )
-}
-
 function Yauca() {
   return (
     <article aria-labelledby="yauca" className="panel snap-start bg-foreground text-background max-md:py-0">
       <div className="gutter grid gap-x-14 gap-y-6 md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[auto_1fr] xl:gap-x-20">
         <div className="flex flex-col justify-center gap-5 max-md:min-h-svh md:contents">
         <Reveal className="md:self-end">
-          <p className="font-semibold text-mango">01 One story: Yauca</p>
-          <h3 id="yauca" className="display mt-2 text-[clamp(3rem,min(6.4vw,12svh),6.5rem)]">67.8K views for a Wynwood food truck</h3>
+          <Path current={0} />
+          <p className="mt-4 font-semibold text-mango">Yauca, a food truck in Wynwood</p>
+          <h3 id="yauca" className="display mt-2 text-[clamp(3rem,min(6.4vw,12svh),6.5rem)]">Find the real story</h3>
         </Reveal>
         <Reveal className="w-[min(100%,calc(64svh*9/16))] md:col-start-1 md:row-span-2 md:row-start-1 md:w-[16rem] md:self-center lg:w-[calc(min(78svh,46rem)*9/16)]">
           <VideoCover video={yauca} eager />
@@ -136,28 +119,22 @@ function Yauca() {
         </div>
         <Reveal className="max-md:flex max-md:min-h-svh max-md:snap-start max-md:flex-col max-md:justify-center max-md:py-6">
           <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-x-12">
-            <div className="grid content-start gap-5">
-            <Step name="Problem">
-              <p>A Peruvian food truck in Wynwood needed more people at its window.</p>
-            </Step>
-            <Step name="Approach">
+            <div className="max-w-[58ch] space-y-3 font-serif text-[1.15rem] leading-[1.42] lg:text-[1.1rem]">
               <p>
-                Built the reel around the family behind the truck and the recipes they brought to Miami, because people
-                connect with people. Wrote it for two audiences at once: Miami locals and anyone looking for Peruvian food.
+                The truck needed more people at its window. The reel was built around the family behind it and the recipes
+                they brought to Miami, because people connect with people.
               </p>
-              <p className="text-base text-background/80">Scripted, filmed and edited.</p>
-            </Step>
+              <p>It was written for two audiences at once: Miami locals and anyone looking for Peruvian food.</p>
+              <p className="font-sans text-base text-background/80">Scripted, filmed and edited.</p>
             </div>
-            <Step name="Result">
-              <p>
-                <span className="display block text-[clamp(4.5rem,min(7vw,13svh),7rem)] text-mango">67.8K</span>
-                <span className="mt-2 block font-sans text-xl font-bold">views across Instagram and TikTok</span>
-              </p>
-            </Step>
+            <p>
+              <span className="display block text-[clamp(4.5rem,min(7vw,13svh),7rem)] text-mango">67.8K</span>
+              <span className="mt-2 block text-xl font-bold">views across Instagram and TikTok</span>
+            </p>
           </div>
-          <Bridge className="mt-7 border-mango text-mango lg:mt-[5svh]">
-            One reel gets attention. Growing a business takes more than one reel.
-          </Bridge>
+          <Handoff className="mt-7 border-mango text-mango lg:mt-[5svh]">
+            A story gets attention. Next: turning that attention into customers.
+          </Handoff>
         </Reveal>
       </div>
     </article>
@@ -165,7 +142,7 @@ function Yauca() {
 }
 
 function PeaceOfMind() {
-  const results = [
+  const after = [
     ['6.9M+', 'video views', 'Across its TikTok and Instagram.'],
     ['~60', 'qualified leads a month', 'From campaigns built around its own videos.'],
   ]
@@ -173,31 +150,35 @@ function PeaceOfMind() {
     <article aria-labelledby="peace-of-mind" className="snap-start md:grid md:min-h-svh md:grid-cols-[64fr_36fr]">
       <div className="gutter panel">
         <Reveal>
-          <p className="font-semibold text-muted-foreground">02 One business: Peace of Mind Wellness</p>
+          <Path current={1} />
+          <p className="mt-4 font-semibold text-muted-foreground">Peace of Mind Wellness</p>
           <h3 id="peace-of-mind" className="display mt-2 text-[clamp(2.8rem,min(5vw,10svh),5.5rem)]">
-            From almost no online presence to millions of views
+            Turn attention into customers
           </h3>
         </Reveal>
         <Reveal className="mt-6 grid gap-5 lg:mt-[3.5svh]">
-          <Step name="Problem">
-            <p>A local business with very little online presence, adding new services and ready to grow.</p>
-          </Step>
-          <Step name="Approach">
-            <p>
-              Used the same storytelling to introduce the new services, then paired it with campaigns that turn
-              viewers into qualified leads. What each campaign teaches shapes the next round of content.
+          <div className="border-l-4 border-border pl-4">
+            <p className="text-sm font-bold tracking-wide text-muted-foreground uppercase">Before</p>
+            <p className="mt-1 font-serif text-[1.3rem] leading-snug lg:text-[1.45rem]">
+              A local business with very little online presence, adding new services.
             </p>
-            <p className="text-base text-muted-foreground">Content strategy, video production and campaigns.</p>
-          </Step>
+          </div>
+          <div className="max-w-[58ch] space-y-2 font-serif text-[1.15rem] leading-[1.42] lg:text-[1.1rem]">
+            <p>
+              The same storytelling introduced the new services. Campaigns turned viewers into qualified leads, and each
+              campaign’s results decided what got made next.
+            </p>
+            <p className="font-sans text-base text-muted-foreground">Content strategy, video production and campaigns.</p>
+          </div>
         </Reveal>
         <Reveal className="mt-7 lg:mt-[5svh]">
-          <Bridge className="border-foreground">What worked here became a system any business can use.</Bridge>
+          <Handoff className="border-foreground">It worked for one business. Next: a system any business can use.</Handoff>
         </Reveal>
       </div>
       <div className="gutter panel bg-mango max-md:snap-start md:px-[clamp(1.5rem,3vw,3.5rem)]">
-        <h4 className="text-base font-bold">Result</h4>
+        <p className="text-sm font-bold tracking-wide uppercase">After</p>
         <dl className="mt-3 grid gap-[4svh]">
-          {results.map(([value, label, text]) => (
+          {after.map(([value, label, text]) => (
             <div key={label} className="flex flex-col border-t-2 border-foreground pt-4">
               <dt className="order-2 mt-2 text-xl font-bold">{label}</dt>
               <dd className="display order-1 text-[clamp(4.5rem,min(8.5vw,17svh),9rem)]">{value}</dd>
@@ -226,7 +207,7 @@ function Videos() {
     <section id="videos" aria-labelledby="videos-title" className="panel snap-start overflow-clip bg-foreground text-background">
       <VideoCarousel videos={videos}>
         <h2 id="videos-title" className="display text-[clamp(3.5rem,min(9vw,15svh),8rem)]">Videos</h2>
-        <p className="mt-3 font-serif text-[1.05rem] leading-snug md:text-[1.25rem]">More stories: food, brand films and AI video.</p>
+        <p className="mt-3 font-serif text-[1.05rem] leading-snug md:text-[1.25rem]">The content behind every round: food stories, brand films and AI video.</p>
       </VideoCarousel>
     </section>
   )
@@ -267,7 +248,7 @@ function Experience() {
         </h2>
       </div>
       <p className="max-w-[60ch] font-serif text-[1.15rem] leading-snug max-md:gutter max-md:pt-8 md:mt-2 lg:text-[1.25rem]">
-        Started in hospitality, built a creative studio, then learned to turn content into customers.
+        Each piece came from real work: hospitality first, then stories at TruFace, growth at Peace of Mind and systems at INVEXA.
       </p>
       <ol className="max-md:gutter max-md:snap-start max-md:py-8 md:mt-5 lg:mt-[3svh]">
         {experience.map((job) => (

@@ -9,10 +9,10 @@ export const site = {
 }
 
 export const funnel = {
-  label: '03 A system for many: INVEXA Growth',
-  title: 'From first video to new client',
+  label: 'INVEXA Growth',
+  title: 'Make it repeat for any business',
   intro:
-    'INVEXA Growth turns that approach into a system for any business that needs clients: story-first content, connected to everything that turns a viewer into a customer.',
+    'INVEXA Growth packages the story and the campaigns into one system for any business that needs clients, from the first video to the new client.',
   steps: [
     { title: 'Content', text: 'Plan, script and produce original videos.' },
     { title: 'Campaign', text: 'Turn those videos into Meta ad campaigns.' },
@@ -22,6 +22,7 @@ export const funnel = {
     { title: 'Reporting', text: 'Find what worked and use it to improve the campaign.' },
   ],
   loop: 'Results shape the next round',
+  next: 'Every round starts with content. Here is more of it.',
 }
 
 export const experience = [
