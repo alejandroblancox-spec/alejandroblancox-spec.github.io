@@ -165,7 +165,7 @@ function Expertise() {
   )
 }
 
-// A project as a picture first: the video still or a big number, with only the name and headline on top
+// A project as a picture first: the video still or a big number, with only the brand name on top
 function ProjectTile({ project }: { project: Project }) {
   const video = project.videos?.[0] ? videoById(project.videos[0]) : undefined
   const dark = !video && !project.stat
@@ -174,29 +174,26 @@ function ProjectTile({ project }: { project: Project }) {
       <a
         href={`#/work/${project.slug}`}
         aria-labelledby={`card-${project.slug}`}
-        className={`group relative flex aspect-[9/13] h-full flex-col justify-end overflow-hidden p-5 lg:aspect-[9/14] ${video ? 'bg-foreground text-background' : dark ? 'bg-foreground text-background' : 'bg-mango text-foreground'}`}
+        className={`group relative flex aspect-[9/13] h-full flex-col justify-end overflow-hidden p-4 sm:p-5 lg:aspect-auto lg:h-[min(50svh,30rem)] ${video ? 'bg-foreground text-background' : dark ? 'bg-foreground text-background' : 'bg-mango text-foreground'}`}
       >
         {video && (
           <>
             <img src={video.poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-foreground via-foreground/40 to-transparent" />
-            <span aria-hidden="true" className="absolute top-5 right-5 flex size-12 items-center justify-center bg-mango text-foreground">
+            <span aria-hidden="true" className="absolute top-3 right-3 flex size-10 sm:top-5 sm:right-5 sm:size-12 items-center justify-center bg-mango text-foreground">
               <Play size={20} fill="currentColor" />
             </span>
           </>
         )}
         {!video && project.stat && (
           <span className="mb-auto">
-            <span className="display block text-[clamp(4rem,6vw,6.5rem)]">{project.stat.value}</span>
+            <span className="display block text-[3.2rem] sm:text-[clamp(4rem,6vw,6.5rem)]">{project.stat.value}</span>
             {project.stat.label && <span className="mt-1 block text-lg font-semibold">{project.stat.label}</span>}
           </span>
         )}
-        <span className="relative">
-          <span className="block text-sm font-semibold opacity-80">{project.brand}</span>
-          <span id={`card-${project.slug}`} className="display mt-1.5 flex items-end justify-between gap-3 text-[clamp(1.7rem,2.2vw,2.3rem)]">
-            <span>{project.headline}</span>
-            <ArrowRight aria-hidden="true" size={26} className="mb-1 shrink-0 transition-transform group-hover:translate-x-1" />
-          </span>
+        <span id={`card-${project.slug}`} className="display relative flex items-end justify-between gap-2 text-[1.4rem] sm:gap-3 sm:text-[clamp(1.7rem,2.2vw,2.3rem)]">
+          <span>{project.brand}</span>
+          <ArrowRight aria-hidden="true" size={26} className="mb-1 shrink-0 transition-transform group-hover:translate-x-1" />
         </span>
       </a>
     </Reveal>
@@ -206,10 +203,13 @@ function ProjectTile({ project }: { project: Project }) {
 function Work() {
   return (
     <section id="work" aria-labelledby="work-title" className="gutter panel snap-start">
-      <div className="lg:text-center [&_h2]:lg:mx-auto">
-        <SectionHead eyebrow={work.eyebrow} title={work.title} id="work-title" />
-      </div>
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:mt-[4svh] lg:grid-cols-4">
+      <Reveal className="lg:mx-auto lg:text-center">
+        <Eyebrow className="text-muted-foreground">{work.title.replace(/\.$/, '')}</Eyebrow>
+        <h2 id="work-title" className="mt-4 max-w-[44ch] font-serif text-[clamp(1.6rem,min(2.5vw,5.2svh),2.6rem)] leading-[1.25] text-balance lg:mx-auto">
+          {work.statement}
+        </h2>
+      </Reveal>
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-[5svh] lg:grid-cols-4">
         {projects.map((project) => <ProjectTile key={project.slug} project={project} />)}
       </div>
     </section>

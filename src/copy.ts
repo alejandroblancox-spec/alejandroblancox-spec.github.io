@@ -76,6 +76,9 @@ export type Project = {
 export const work = {
   eyebrow: 'The portfolio',
   title: 'The work behind the thinking.',
+  // The one idea that ties the four projects together, shown big above the tiles
+  statement:
+    'Every business speaks to different people. A clinic, a food hall, global consumer brands, a Wynwood food truck. My work is finding what makes those people care, and turning it into content they want to watch.',
   intro:
     'Every business comes with a different set of challenges. These projects show how I’ve adapted my approach across industries, audiences, and objectives.',
 }
