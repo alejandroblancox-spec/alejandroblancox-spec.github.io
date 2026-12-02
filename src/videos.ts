@@ -45,6 +45,7 @@ export const filmVideos: Video[] = [
 // AI animation and AI product video
 export const aiVideos: Video[] = [
   { id: 'billion-dollar-flop', title: 'Billion Dollar Flop', kind: 'AI animation, written and directed', length: '0:45', ...live('billion-dollar-flop') },
+  { id: 'biggie-ugc', title: 'Biggie', kind: 'AI UGC ad, written and directed', length: '0:20', ...live('biggie-ugc') },
   ...drafts.ai,
   { id: 'castle-film', title: 'Castle film', kind: 'AI-generated video', length: '0:15', wide: true, focus: '30% 50%', ...live('castle-film') },
 ]

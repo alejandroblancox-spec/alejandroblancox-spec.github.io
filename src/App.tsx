@@ -220,7 +220,7 @@ type Tab = (typeof tabs)[number]
 
 const tabNotes: Record<Tab, string> = {
   Video: 'Cinematic and organic content: brand films, food stories and campaigns.',
-  'AI video': 'AI animation and AI product video, written and directed.',
+  'AI video': 'AI animation, AI UGC and AI product video, written and directed.',
   'AI photography': 'AI realism and AI photography built around real elements.',
   'Product photography': 'Sabrina Jewelry Shop. Creative direction by Alejandro.',
 }
