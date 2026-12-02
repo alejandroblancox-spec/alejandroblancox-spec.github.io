@@ -281,11 +281,18 @@ function Experience() {
             <p className="max-w-[66ch] font-serif text-[1.08rem] leading-[1.38]">{job.text}</p>
           </li>
         ))}
-        <li className="grid gap-x-10 gap-y-1 border-y border-border py-3.5 md:grid-cols-[9rem_1fr_1.4fr] xl:grid-cols-[7.5rem_1fr_1.4fr] xl:gap-x-6 xl:py-[min(0.75rem,1.2svh)]">
+        <li className="grid gap-x-10 gap-y-1 border-t border-border py-3.5 md:grid-cols-[9rem_1fr_1.4fr] xl:grid-cols-[7.5rem_1fr_1.4fr] xl:gap-x-6 xl:py-[min(0.75rem,1.2svh)]">
           <p className="text-muted-foreground">Education</p>
           <div>
             <h3 className="text-xl leading-tight font-bold">B.A. in Hospitality Management</h3>
             <p className="mt-1">Florida International University</p>
+          </div>
+        </li>
+        <li className="grid gap-x-10 gap-y-1 border-y border-border py-3.5 md:grid-cols-[9rem_1fr_1.4fr] xl:grid-cols-[7.5rem_1fr_1.4fr] xl:gap-x-6 xl:py-[min(0.75rem,1.2svh)]">
+          <p className="text-muted-foreground">Certificate, 2026</p>
+          <div>
+            <h3 className="text-xl leading-tight font-bold">AI Creation: First Steps</h3>
+            <p className="mt-1">Higgsfield Academy</p>
           </div>
         </li>
       </ol>
