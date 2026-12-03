@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { LazyMotion, domAnimation } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play, X } from 'lucide-react'
@@ -403,7 +403,7 @@ function About() {
         <div>
           <SectionHead eyebrow={about.eyebrow} title={about.title} id="about-title" />
           <Prose paragraphs={about.paragraphs.slice(2, 3)} className="mt-6" />
-          <picture className="mt-6 hidden aspect-[2/1] overflow-hidden xl:block">
+          <picture className="mt-5 hidden aspect-[2/1] overflow-hidden xl:block">
             <source type="image/avif" srcSet={`${site.hats(800, 'avif')} 800w, ${site.hats(920, 'avif')} 920w`} sizes="40vw" />
             <img src={site.hats(800, 'webp')} width={920} height={1635} loading="lazy" decoding="async" alt="Alejandro in a large orange hat and white overalls walking down a city sidewalk, from a TruFace Studios shoot" className="h-full w-full object-cover object-[50%_57%]" />
           </picture>
@@ -420,17 +420,16 @@ function About() {
           </ol>
           <h3 className="mt-5 text-base font-bold tracking-[0.08em] text-muted-foreground uppercase">Education &amp; certificates</h3>
           <p className="mt-2 text-[1.1rem] lg:text-[1.15rem]"><span className="font-bold">{background.education.title}</span>, {background.education.school}</p>
-          <p className="mt-1 text-[1.1rem] lg:text-[1.15rem]">
-            {background.certificates.map((c, i) => (
-              <Fragment key={c.title}>
-                {i > 0 && ' · '}
+          <ul className="mt-1 grid text-[1.1rem] leading-snug lg:text-[1.15rem]">
+            {background.certificates.map((c) => (
+              <li key={c.title}>
                 <a href={c.href} target="_blank" rel="noreferrer" className="underline decoration-1 underline-offset-4 hover:decoration-2">
                   {c.title}, {c.issuer}
                   <span className="sr-only"> (certificate, opens in a new tab)</span>
                 </a>
-              </Fragment>
+              </li>
             ))}
-          </p>
+          </ul>
           <h3 className="mt-5 text-base font-bold tracking-[0.08em] text-muted-foreground uppercase">Tools</h3>
           <p className="mt-2 text-[1.1rem] leading-snug lg:text-[1.15rem]">{tools.join(' · ')}</p>
         </Reveal>
