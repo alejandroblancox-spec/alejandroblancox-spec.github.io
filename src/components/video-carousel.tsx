@@ -143,7 +143,7 @@ export function VideoCarousel({ videos }: { videos: Video[] }) {
             <span className="sr-only">Previous video</span>
           </button>
           {/* Every title shares one space, so nothing moves when the video changes. */}
-          <div className="grid min-w-0 flex-1 text-center md:w-[40rem] md:flex-none">
+          <div className="grid min-w-0 flex-1 text-center md:max-w-[40rem]">
             {videos.map((video, i) => (
               <div key={video.id} className={cn('col-start-1 row-start-1', i !== index && 'invisible')}>
                 <p className="text-sm font-semibold text-mango tabular-nums">

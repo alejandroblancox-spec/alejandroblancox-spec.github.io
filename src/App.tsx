@@ -188,7 +188,11 @@ function ProjectTile({ project }: { project: Project }) {
         )}
         {!video && project.stat && (
           <span className="mb-auto">
-            <span className="display block text-[3.2rem] sm:text-[clamp(4rem,6vw,6.5rem)]">{project.stat.value}</span>
+            {project.stat.logo ? (
+              <img src={logoSrc(project.stat.logo)} alt="" loading="lazy" decoding="async" className="size-[5.5rem] sm:size-[clamp(6.5rem,9vw,9rem)]" />
+            ) : (
+              <span className="display block text-[3.2rem] sm:text-[clamp(4rem,6vw,6.5rem)]">{project.stat.value}</span>
+            )}
             {project.stat.label && <span className="mt-1 block text-lg font-semibold">{project.stat.label}</span>}
           </span>
         )}
@@ -225,11 +229,15 @@ function Brands() {
       <h2 id="brands-title" className="text-center text-sm font-semibold tracking-[0.18em] text-muted-foreground uppercase">
         Brands I’ve worked with
       </h2>
-      <ul className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6">
-        {logos.map((logo) => {
+      {/* Rows wrap and center, so a short last row sits in the middle. */}
+      <ul className="mt-6 flex flex-wrap justify-center gap-2 sm:gap-3">
+        {logos.filter((logo) => logo.wall !== false).map((logo) => {
           const root = Math.sqrt(logo.ratio)
           return (
-            <li key={logo.name} className="group flex aspect-[2/1] items-center justify-center bg-white">
+            <li
+              key={logo.name}
+              className="group flex aspect-[2/1] w-[calc((100%-1rem)/3)] items-center justify-center bg-white sm:w-[calc((100%-3rem)/5)] lg:w-[calc((100%-4.5rem)/7)]"
+            >
               <img
                 src={logoSrc(logo.name)}
                 alt={logo.brand}
@@ -490,7 +498,16 @@ function ProjectVisual({ project, media }: { project: Project; media: Video[] })
         </dl>
       ) : (
         <>
-          <span className="display text-[clamp(6rem,min(12vw,24svh),13rem)]">{project.stat?.value}</span>
+          {project.stat?.logo ? (
+            <img
+              src={logoSrc(project.stat.logo)}
+              alt={logos.find((l) => l.name === project.stat?.logo)?.brand ?? ''}
+              decoding="async"
+              className="size-[clamp(9rem,min(16vw,30svh),15rem)]"
+            />
+          ) : (
+            <span className="display text-[clamp(6rem,min(12vw,24svh),13rem)]">{project.stat?.value}</span>
+          )}
           {project.note && <p className="max-w-[20ch] text-xl leading-snug font-semibold lg:text-2xl">{project.note}</p>}
         </>
       )}

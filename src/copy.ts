@@ -64,7 +64,7 @@ export type Project = {
   headline: string
   summary: string
   card: string // one short line for the homepage card
-  stat?: { value: string; label?: string } // shown on cards without a video
+  stat?: { value: string; label?: string; logo?: string } // shown on cards without a video; logo (public/logos) replaces the value
   brand: string // short name for the homepage tile
   did: string[] // three or four words for the project page: what Alejandro did
   note?: string // one line under the big number when the page has no video
@@ -139,7 +139,7 @@ export const projects: Project[] = [
     summary:
       'Email campaigns, social content, and content calendars for several restaurant brands under one roof.',
     card: 'Email, social, and calendars for several restaurant brands.',
-    stat: { value: 'J&H' },
+    stat: { value: 'J&H', logo: 'king-goose' },
     brand: 'Julia & Henry’s',
     did: ['Email marketing', 'Social content', 'Content calendars', 'Multi-brand messaging'],
     note: 'Several restaurant brands under one roof in downtown Miami.',
