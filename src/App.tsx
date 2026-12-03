@@ -10,6 +10,7 @@ import { site } from '@/content'
 import { about, background, contact, expertise, hero, projects, proof, tools, work } from '@/copy'
 import type { Project } from '@/copy'
 import { aiVideos, filmVideos, videos } from '@/videos'
+import type { Video } from '@/videos'
 import { builtPhotos, productPhotos, realismPhotos } from '@/photos'
 import type { Photo } from '@/photos'
 import { logoSrc, logos } from '@/logos'
@@ -342,31 +343,31 @@ function Gallery() {
   const [tab, setTab] = useState<Tab>('Video')
   return (
     <section id="gallery" aria-labelledby="gallery-title" className="panel snap-start overflow-clip bg-foreground text-background max-lg:min-h-0 max-lg:py-14">
-      <div className="gutter lg:text-center">
+      {/* The title big in the middle, with two kinds of work on each side of it (stacked under it on smaller screens) */}
+      <div className="gutter text-center">
         <Eyebrow className="text-mango">Gallery</Eyebrow>
-        <h2 id="gallery-title" className="display mt-3 text-[clamp(2.6rem,min(5vw,10svh),5rem)]">See the work</h2>
-        <div role="tablist" aria-label="Type of work" className="mt-6 flex flex-wrap gap-2 lg:justify-center">
-          {tabs.map((t) => (
-            <button
-              key={t}
-              type="button"
-              role="tab"
-              aria-selected={tab === t}
-              onClick={() => setTab(t)}
-              className={`min-h-11 border-2 px-4 text-base font-semibold transition-colors ${tab === t ? 'border-mango bg-mango text-foreground' : 'border-background/40 hover:border-mango'}`}
-            >
-              {t}
-            </button>
-          ))}
+        <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-[1fr_auto_auto_auto_auto_auto_1fr] lg:items-center">
+          <h2 id="gallery-title" className="display col-span-2 mb-3 text-[clamp(3rem,min(7vw,10svh),7rem)] lg:col-span-1 lg:col-start-4 lg:row-start-1 lg:mx-[2.5vw] lg:mb-0">See the work</h2>
+          <div role="tablist" aria-label="Type of work" className="contents">
+            {tabs.map((t, i) => (
+              <button
+                key={t}
+                type="button"
+                role="tab"
+                aria-selected={tab === t}
+                onClick={() => setTab(t)}
+                className={`min-h-11 border-2 px-4 text-base font-semibold transition-colors lg:row-start-1 ${['lg:col-start-2', 'lg:col-start-3', 'lg:col-start-5', 'lg:col-start-6'][i]} ${tab === t ? 'border-mango bg-mango text-foreground' : 'border-background/40 hover:border-mango'}`}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
         </div>
-        <p className="mt-4 font-serif text-[1.2rem] text-background/85 lg:text-[1.35rem]">{tabNotes[tab]}</p>
+        <p className="mt-4 font-serif text-[1.1rem] text-background/85 lg:mt-3 lg:text-[1.3rem]">{tabNotes[tab]}</p>
       </div>
       <div role="tabpanel" aria-label={tab} className="mt-6 lg:mt-[4svh]">
         {tab === 'Video' && (
-          <VideoCarousel videos={filmVideos}>
-            <p className="display text-[clamp(2.4rem,min(5vw,9svh),4.5rem)]">{filmVideos.length} films</p>
-            <p className="mt-2 font-serif text-[1.15rem] text-background/85">Use the arrows to see them all.</p>
-          </VideoCarousel>
+          <VideoCarousel videos={filmVideos} />
         )}
         {tab === 'AI video' && (
           <div className="gutter">
@@ -453,57 +454,102 @@ function Footer() {
   )
 }
 
+// The picture side of a project page: its videos, or a big yellow panel with the result when there is no video.
+function ProjectVisual({ project, media }: { project: Project; media: Video[] }) {
+  if (media.length > 0) {
+    return (
+      <div className="flex justify-center gap-3 lg:justify-end lg:gap-4">
+        {media.slice(0, 2).map((video) => (
+          <div key={video.id} className="min-w-0 flex-1 lg:w-[calc(min(68svh,42rem)*9/16)] lg:flex-none">
+            <VideoCover video={video} eager />
+          </div>
+        ))}
+        {media.length === 1 && project.results && (
+          <dl className="flex min-w-0 flex-1 flex-col justify-end gap-6 bg-mango p-5 lg:w-[calc(min(68svh,42rem)*9/16)] lg:flex-none lg:p-7">
+            {project.results.map((r) => (
+              <div key={r.value} className="flex flex-col border-t-4 border-foreground pt-3">
+                <dt className="order-2 mt-2 text-base leading-snug font-semibold lg:text-lg">{r.label}</dt>
+                <dd className="display order-1 text-[clamp(3rem,min(6vw,11svh),6rem)]">{r.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+    )
+  }
+  return (
+    <div className="flex min-h-[22rem] flex-col justify-between gap-8 bg-mango p-8 lg:h-[min(68svh,42rem)] lg:w-[min(34vw,30rem)] lg:p-10">
+      {project.results ? (
+        <dl className="grid h-full content-between gap-8">
+          {project.results.map((r) => (
+            <div key={r.value} className="flex flex-col border-t-4 border-foreground pt-4">
+              <dt className="order-2 mt-2 max-w-[24ch] text-lg leading-snug font-semibold">{r.label}</dt>
+              <dd className="display order-1 text-[clamp(4rem,min(7vw,13svh),7.5rem)]">{r.value}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <>
+          <span className="display text-[clamp(6rem,min(12vw,24svh),13rem)]">{project.stat?.value}</span>
+          {project.note && <p className="max-w-[20ch] text-xl leading-snug font-semibold lg:text-2xl">{project.note}</p>}
+        </>
+      )}
+    </div>
+  )
+}
+
 function ProjectPage({ project }: { project: Project }) {
   const index = projects.indexOf(project)
   const next = projects[(index + 1) % projects.length]
   const media = (project.videos ?? []).map(videoById).filter((v) => v !== undefined)
   return (
-    <article aria-labelledby="project-title" className="gutter pt-24 pb-16">
-      <a href="#work" className="inline-flex min-h-11 items-center gap-1.5 font-semibold underline underline-offset-4">
-        <ArrowLeft aria-hidden="true" size={18} /> All work
-      </a>
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+    <article aria-labelledby="project-title">
+      {/* One screen: the idea on the left, the work itself on the right */}
+      <div className="gutter grid min-h-svh content-center gap-10 pt-24 pb-12 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16 lg:pb-[6svh]">
         <div>
-          <p className="font-bold">{project.name}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{project.tags}</p>
-          <h1 id="project-title" className="display mt-4 max-w-[18ch] text-[clamp(2.6rem,6vw,5.5rem)]">{project.headline}</h1>
-          <Prose paragraphs={project.body} className="mt-8" />
-        </div>
-        <aside className="grid content-start gap-8">
-          {media.map((video) => (
-            <div key={video.id} className="w-[min(100%,18rem)]">
-              <VideoCover video={video} />
-            </div>
-          ))}
-          {project.results && (
-            <div className="bg-mango p-6">
-              <h2 className="text-sm font-bold tracking-[0.08em] uppercase">Results</h2>
-              <dl className="mt-3 grid gap-5">
-                {project.results.map((r) => (
-                  <div key={r.value} className="flex flex-col border-t-2 border-foreground pt-3">
-                    <dt className="order-2 mt-1 leading-snug font-semibold">{r.label}</dt>
-                    <dd className="display order-1 text-[3.5rem]">{r.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          )}
-          <div>
-            <h2 className="text-sm font-bold tracking-[0.08em] uppercase">Selected contribution</h2>
-            <ul className="mt-3 border-t-2 border-foreground">
-              {project.contribution.map((item) => (
-                <li key={item} className="border-b border-border py-2 font-serif text-[1.08rem]">{item}</li>
+          <a href="#work" className="inline-flex min-h-11 items-center gap-1.5 font-semibold underline underline-offset-4">
+            <ArrowLeft aria-hidden="true" size={18} /> All work
+          </a>
+          <Eyebrow className="mt-6 text-muted-foreground lg:mt-[3svh]">{project.name}</Eyebrow>
+          <h1 id="project-title" className="display mt-4 max-w-[17ch] text-[clamp(2.8rem,min(5.6vw,10svh),5.5rem)]">{project.headline}</h1>
+          <p className="mt-5 max-w-[40ch] font-serif text-[clamp(1.3rem,min(1.9vw,3.6svh),1.9rem)] leading-[1.35]">{project.summary}</p>
+          {media.length > 1 && project.results && (
+            <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+              {project.results.map((r) => (
+                <div key={r.value} className="flex flex-col">
+                  <dt className="order-2 font-semibold">{r.label}</dt>
+                  <dd className="display order-1 text-[clamp(3rem,min(5vw,9svh),4.5rem)]">{r.value}</dd>
+                </div>
               ))}
-            </ul>
-          </div>
-        </aside>
+            </dl>
+          )}
+          <p className="mt-8 text-sm font-bold tracking-[0.08em] text-muted-foreground uppercase lg:mt-[4svh]">What I did</p>
+          <p className="mt-2 text-lg font-semibold">{project.did.join('  ·  ')}</p>
+          {project.logos && (
+            <>
+              <p className="mt-6 text-sm font-bold tracking-[0.08em] text-muted-foreground uppercase lg:mt-[3svh]">Campaigns with TikTok LATAM and Alkimiads</p>
+              <ul className="mt-3 flex flex-wrap items-center gap-3">
+                {project.logos.map((name) => {
+                  const logo = logos.find((l) => l.name === name)
+                  return (
+                    <li key={name} className="flex h-14 w-24 items-center justify-center bg-white lg:h-[min(4rem,8svh)] lg:w-[min(7rem,14svh)]">
+                      <img src={logoSrc(name)} alt={logo?.brand ?? name} loading="lazy" className="max-h-[70%] max-w-[70%] object-contain" />
+                    </li>
+                  )
+                })}
+              </ul>
+            </>
+          )}
+        </div>
+        <ProjectVisual project={project} media={media} />
       </div>
-      <div className="mt-16 border-t-4 border-foreground pt-6">
-        <p className="text-sm font-bold tracking-[0.08em] text-muted-foreground uppercase">Next project</p>
-        <a href={`#/work/${next.slug}`} className="display mt-2 inline-flex items-center gap-3 text-[clamp(1.8rem,4vw,3.2rem)] hover:underline">
-          {next.headline} <ArrowRight aria-hidden="true" size={36} className="shrink-0" />
-        </a>
-      </div>
+      <a href={`#/work/${next.slug}`} className="group gutter flex items-center justify-between gap-6 bg-foreground py-8 text-background">
+        <span>
+          <span className="block text-sm font-bold tracking-[0.08em] text-background/70 uppercase">Next project</span>
+          <span className="display mt-2 block text-[clamp(2rem,4vw,3.4rem)]">{next.brand}</span>
+        </span>
+        <ArrowRight aria-hidden="true" size={40} className="shrink-0 text-mango transition-transform group-hover:translate-x-1" />
+      </a>
     </article>
   )
 }

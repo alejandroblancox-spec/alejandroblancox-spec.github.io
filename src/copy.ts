@@ -66,6 +66,9 @@ export type Project = {
   card: string // one short line for the homepage card
   stat?: { value: string; label?: string } // shown on cards without a video
   brand: string // short name for the homepage tile
+  did: string[] // three or four words for the project page: what Alejandro did
+  note?: string // one line under the big number when the page has no video
+  logos?: string[] // brand logos (public/logos) shown on the project page
   body: string[]
   contribution: string[]
   results?: { value: string; label: string }[]
@@ -94,6 +97,7 @@ export const projects: Project[] = [
     card: 'Content and campaigns that bring in qualified leads every month.',
     stat: { value: '~60', label: 'leads a month' },
     brand: 'Peace of Mind Wellness',
+    did: ['Content strategy', 'Educational scripts', 'Digital campaigns', 'Lead generation'],
     body: [
       'Healthcare presents a particular communication challenge: people need to understand the services available to them before they feel comfortable taking the next step.',
       'At Peace of Mind Wellness, my work connects educational content, creative production, and marketing performance with the clinic’s patient acquisition objectives.',
@@ -115,6 +119,8 @@ export const projects: Project[] = [
       'Bilingual scripts, captions, and campaign content for brands across hospitality, lifestyle, wellness, and consumer products, including campaigns with TikTok LATAM.',
     card: 'Bilingual scripts, shoots, and campaigns, including work with TikTok LATAM.',
     brand: 'TruFace Studios',
+    did: ['Bilingual copywriting', 'Scriptwriting', 'Content production'],
+    logos: ['air-wick', 'scotch-brite', 'royal-prestige'],
     body: [
       'Co-founding TruFace Studios gave me the opportunity to work closely with businesses across hospitality, lifestyle, wellness, and consumer products.',
       'Each project required understanding a different audience, adapting to a different brand identity, and finding the right way to communicate its value.',
@@ -122,7 +128,7 @@ export const projects: Project[] = [
       'Through campaigns with TikTok LATAM and Alkimiads involving Air Wick, Scotch-Brite, and Royal Prestige, I gained experience working within established brand guidelines and client review processes.',
     ],
     contribution: ['Bilingual copywriting', 'Brand communication', 'Creative development', 'Scriptwriting', 'Content production', 'Client communication'],
-    videos: ['orange-hats'],
+    videos: ['orange-hats', 'scotch-brite'],
     cta: 'View selected campaigns',
   },
   {
@@ -135,6 +141,8 @@ export const projects: Project[] = [
     card: 'Email, social, and calendars for several restaurant brands.',
     stat: { value: 'J&H' },
     brand: 'Julia & Henry’s',
+    did: ['Email marketing', 'Social content', 'Content calendars', 'Multi-brand messaging'],
+    note: 'Several restaurant brands under one roof in downtown Miami.',
     body: [
       'A hospitality destination with several restaurant concepts presents an interesting marketing challenge: each brand needs to communicate its own identity while contributing to the experience of the destination as a whole.',
       'At King Goose Hospitality, I worked on digital communications, email campaigns, and content calendars across multiple restaurant brands at Julia & Henry’s.',
@@ -150,9 +158,10 @@ export const projects: Project[] = [
     tags: 'Organic marketing · Storytelling · Audience development',
     headline: 'Giving people a reason to keep watching.',
     summary:
-      'A food video built around the people behind a Wynwood food truck, scripted, filmed, and edited from concept to post.',
+      'A food story about a Peruvian food truck in Wynwood, told through the people who cook it. Scripted, filmed, and edited from concept to post.',
     card: 'A Wynwood food story, scripted, filmed, and edited.',
     brand: 'Yauca, Wynwood',
+    did: ['Concept and hook', 'Scriptwriting', 'Filming and editing', 'Organic testing'],
     body: [
       'Living in Miami, I noticed a recurring frustration among people who genuinely enjoy food: a restaurant can look incredible online without delivering an equally memorable experience at the table.',
       'I wanted to approach restaurant recommendations differently. Instead of relying on attractive food shots and generic reactions, I focused on the people behind the businesses, the preparation of the dishes, and the details that make each place worth visiting.',
