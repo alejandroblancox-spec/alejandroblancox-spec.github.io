@@ -244,7 +244,7 @@ function Brands() {
                 loading="lazy"
                 decoding="async"
                 style={{ width: `min(82%, ${(root * 34).toFixed(1)}%)`, maxHeight: `${Math.min(64, 66 / root).toFixed(1)}%` }}
-                className="h-auto object-contain opacity-80 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+                className="h-auto object-contain"
               />
             </li>
           )
@@ -337,9 +337,10 @@ function ProductPhotography() {
   const [open, setOpen] = useState<Photo | null>(null)
   return (
     <div className="gutter">
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:mx-auto lg:max-w-[min(80rem,calc((100svh-22rem)*3))] xl:grid-cols-6">
+      {/* Nine photos: three rows of three on phones and tablets, five over four (centered) on computers. */}
+      <ul className="flex flex-wrap justify-center gap-3 lg:mx-auto lg:max-w-[min(80rem,calc((100svh-22rem)*2.5))]">
         {productPhotos.map((p) => (
-          <li key={p.src}><PhotoButton photo={p} onOpen={setOpen} square /></li>
+          <li key={p.src} className="w-[calc((100%-1.5rem)/3)] lg:w-[calc((100%-3rem)/5)]"><PhotoButton photo={p} onOpen={setOpen} square /></li>
         ))}
       </ul>
       <Lightbox photo={open} onClose={() => setOpen(null)} />

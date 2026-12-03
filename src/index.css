@@ -31,8 +31,9 @@
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   html:has(dialog[open]) { overflow: hidden; }
   body { @apply bg-background font-sans text-foreground antialiased; }
-  /* Soft stops: scrolling settles on a section when it ends close to one, and never traps the page. */
-  @media (prefers-reduced-motion: no-preference) { html { scroll-snap-type: y proximity; } }
+  /* Soft stops on computers only: scrolling settles on a section when it ends close to one.
+     Phones and tablets scroll freely, since snapping there made the page jump while swiping through the videos. */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) { html { scroll-snap-type: y proximity; } }
   p, dd { text-wrap: pretty; }
   :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
