@@ -261,8 +261,9 @@ export const background = {
     text: 'Hospitality operations, business management, customer experience, and the commercial principles behind service-based businesses.',
   },
   certificates: [
-    { title: 'Claude 101', issuer: 'Anthropic', year: '2026' },
-    { title: 'AI Creation: First Steps', issuer: 'Higgsfield Academy', year: '2026' },
+    // href: where the certificate can be checked (Anthropic's public badge page; a copy of the Higgsfield certificate, which has no public page)
+    { title: 'Claude 101', issuer: 'Anthropic', year: '2026', href: 'https://academy.claude.com/verify/f6a2534edf64e91cccdc0ff18c187398' },
+    { title: 'AI Creation: First Steps', issuer: 'Higgsfield Academy', year: '2026', href: `${import.meta.env.BASE_URL}certificates/higgsfield-ai-creation-first-steps.pdf` },
   ],
 }
 

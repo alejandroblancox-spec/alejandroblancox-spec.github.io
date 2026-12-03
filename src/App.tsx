@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { LazyMotion, domAnimation } from 'framer-motion'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play, X } from 'lucide-react'
@@ -420,7 +420,17 @@ function About() {
           </ol>
           <h3 className="mt-5 text-base font-bold tracking-[0.08em] text-muted-foreground uppercase">Education &amp; certificates</h3>
           <p className="mt-2 text-[1.1rem] lg:text-[1.15rem]"><span className="font-bold">{background.education.title}</span>, {background.education.school}</p>
-          <p className="mt-1 text-[1.1rem] lg:text-[1.15rem]">{background.certificates.map((c) => `${c.title}, ${c.issuer}`).join(' · ')}</p>
+          <p className="mt-1 text-[1.1rem] lg:text-[1.15rem]">
+            {background.certificates.map((c, i) => (
+              <Fragment key={c.title}>
+                {i > 0 && ' · '}
+                <a href={c.href} target="_blank" rel="noreferrer" className="underline decoration-1 underline-offset-4 hover:decoration-2">
+                  {c.title}, {c.issuer}
+                  <span className="sr-only"> (certificate, opens in a new tab)</span>
+                </a>
+              </Fragment>
+            ))}
+          </p>
           <h3 className="mt-5 text-base font-bold tracking-[0.08em] text-muted-foreground uppercase">Tools</h3>
           <p className="mt-2 text-[1.1rem] leading-snug lg:text-[1.15rem]">{tools.join(' · ')}</p>
         </Reveal>
