@@ -7,7 +7,7 @@ import { NameReveal, Reveal } from '@/components/motion'
 import { VideoCarousel } from '@/components/video-carousel'
 import { VideoCover } from '@/components/video-player'
 import { site } from '@/content'
-import { about, background, contact, expertise, hero, projects, proof, tools, work } from '@/copy'
+import { about, background, contact, hero, projects, skills, tools, work } from '@/copy'
 import type { Project } from '@/copy'
 import { aiVideos, filmVideos, videos } from '@/videos'
 import type { Video } from '@/videos'
@@ -20,10 +20,10 @@ const srcSet = (ext: string) => [480, 800, 1120].map((w) => `${site.photo(w, ext
 const videoById = (id: string) => videos.find((v) => v.id === id)
 
 const nav = [
-  ['Work', '#work'],
-  ['Expertise', '#expertise'],
-  ['Gallery', '#gallery'],
+  ['Work', '#gallery'],
+  ['Projects', '#work'],
   ['About', '#about'],
+  ['Skills', '#skills'],
 ]
 
 // Project pages live at #/work/<slug>. Any other hash is a section on the homepage.
@@ -118,7 +118,7 @@ function Hero() {
         <p className="mt-5 max-w-[22ch] font-serif text-[clamp(1.7rem,min(3.2vw,5.4svh),3rem)] leading-[1.1] md:mt-[2.2svh]">{hero.headline}</p>
         <p className="mt-4 max-w-[46ch] font-serif text-[clamp(1.15rem,1.5vw,1.45rem)] leading-snug md:mt-[2svh]">{hero.intro}</p>
         <div className="mt-6 flex flex-wrap items-center gap-3 md:mt-[4svh]">
-          <LinkButton href="#work">View my work</LinkButton>
+          <LinkButton href="#gallery">View my work</LinkButton>
           <a href="#contact" className="inline-flex min-h-12 items-center border-2 border-foreground px-5 font-semibold transition-colors hover:bg-mango">
             Get in touch
           </a>
@@ -143,25 +143,24 @@ function Hero() {
   )
 }
 
-function Expertise() {
+// Plain skills an employer can scan in seconds, each with one line on what Alejandro did and where
+function Skills() {
   return (
-    <section id="expertise" aria-labelledby="expertise-title" className="gutter panel relative isolate snap-start overflow-hidden bg-foreground text-background">
+    <section id="skills" aria-labelledby="skills-title" className="gutter panel relative isolate snap-start overflow-hidden bg-foreground text-background">
       <AiPhoto name="night-shoot" className="absolute inset-0 -z-10" position="60% 50%" />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-foreground/95 via-foreground/70 to-foreground/15" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-foreground/95 via-foreground/85 to-foreground/60" />
       <Reveal>
-        <Eyebrow className="text-mango">{expertise.eyebrow}</Eyebrow>
-        <h2 id="expertise-title" className="display mt-4 max-w-[12ch] text-[clamp(3rem,min(6.5vw,13svh),7rem)]">
-          {expertise.stages.map((stage) => stage.name).join('. ')}.
-        </h2>
+        <Eyebrow className="text-mango">{skills.eyebrow}</Eyebrow>
+        <h2 id="skills-title" className="display mt-4 text-[clamp(3rem,min(6.5vw,12svh),7rem)]">{skills.title}</h2>
       </Reveal>
-      <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 lg:mt-[9svh] lg:grid-cols-4 lg:gap-x-12">
-        {proof.map((item) => (
-          <div key={item.label} className="flex flex-col border-t-4 border-mango pt-4">
-            <dt className="order-2 mt-3 max-w-[22ch] text-lg leading-snug text-background/85 lg:text-xl">{item.label}</dt>
-            <dd className="display order-1 text-[clamp(3.5rem,min(5.5vw,11svh),6rem)] text-mango">{item.value}</dd>
-          </div>
+      <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:mt-[6svh] lg:grid-cols-4 lg:gap-y-[5svh]">
+        {skills.items.map((item) => (
+          <li key={item.name} className="border-t-4 border-mango pt-4">
+            <h3 className="display text-[clamp(1.7rem,min(2.3vw,4.6svh),2.4rem)] text-mango">{item.name}</h3>
+            <p className="mt-2 max-w-[34ch] text-lg leading-snug text-background/85">{item.text}</p>
+          </li>
         ))}
-      </dl>
+      </ul>
     </section>
   )
 }
@@ -225,7 +224,7 @@ function Work() {
 // shown in grayscale so the row reads as one piece, with the brand colors on hover.
 function Brands() {
   return (
-    <section aria-labelledby="brands-title" className="gutter pt-4 pb-[clamp(3rem,9svh,6rem)]">
+    <section aria-labelledby="brands-title" className="gutter py-[clamp(2.5rem,7svh,5rem)]">
       <h2 id="brands-title" className="text-center text-sm font-semibold tracking-[0.18em] text-muted-foreground uppercase">
         Brands I’ve worked with
       </h2>
@@ -396,7 +395,6 @@ function Gallery() {
 }
 
 function About() {
-  const row = 'grid gap-x-6 gap-y-0.5 border-t border-border py-2.5 text-[1.1rem] sm:grid-cols-[1fr_auto] lg:text-[1.15rem]'
   return (
     <section id="about" aria-labelledby="about-title" className="gutter panel snap-start border-t border-border bg-white">
       <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-20">
@@ -408,30 +406,34 @@ function About() {
             <img src={site.hats(800, 'webp')} width={920} height={1635} loading="lazy" decoding="async" alt="Alejandro in a large orange hat and white overalls walking down a city sidewalk, from a TruFace Studios shoot" className="h-full w-full object-cover object-[50%_57%]" />
           </picture>
         </div>
+        {/* Quick facts: a label on the left, the answer on the right, so it scans in seconds */}
         <Reveal className="lg:pt-2">
-          <h3 className="text-base font-bold tracking-[0.08em] text-muted-foreground uppercase">Experience</h3>
-          <ol className="mt-3 border-b border-border">
-            {background.jobs.map((job) => (
-              <li key={job.company} className={row}>
-                <p><span className="font-bold">{job.title}</span>, {job.company}</p>
-                <p className="text-muted-foreground sm:text-right">{job.dates}</p>
-              </li>
+          <dl className="border-b border-border text-[1.1rem] leading-snug lg:text-[1.2rem]">
+            {[
+              ['Based in', 'Miami, Florida'],
+              ['Languages', 'English and Spanish'],
+              ['Education', <><span className="font-bold">{background.education.title}</span>, {background.education.school}</>],
+              [
+                'Certificates',
+                <ul key="certificates" className="grid gap-1">
+                  {background.certificates.map((c) => (
+                    <li key={c.title}>
+                      <a href={c.href} target="_blank" rel="noreferrer" className="underline decoration-1 underline-offset-4 hover:decoration-2">
+                        {c.title}, {c.issuer}
+                        <span className="sr-only"> (certificate, opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>,
+              ],
+              ['Tools', tools.join(' · ')],
+            ].map(([label, value]) => (
+              <div key={label as string} className="grid gap-x-6 gap-y-1 border-t border-border py-3.5 sm:grid-cols-[9rem_1fr]">
+                <dt className="text-sm font-bold tracking-[0.08em] text-muted-foreground uppercase sm:pt-1">{label}</dt>
+                <dd>{value}</dd>
+              </div>
             ))}
-          </ol>
-          <h3 className="mt-5 text-base font-bold tracking-[0.08em] text-muted-foreground uppercase">Education &amp; certificates</h3>
-          <p className="mt-2 text-[1.1rem] lg:text-[1.15rem]"><span className="font-bold">{background.education.title}</span>, {background.education.school}</p>
-          <ul className="mt-1 grid text-[1.1rem] leading-snug lg:text-[1.15rem]">
-            {background.certificates.map((c) => (
-              <li key={c.title}>
-                <a href={c.href} target="_blank" rel="noreferrer" className="underline decoration-1 underline-offset-4 hover:decoration-2">
-                  {c.title}, {c.issuer}
-                  <span className="sr-only"> (certificate, opens in a new tab)</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <h3 className="mt-5 text-base font-bold tracking-[0.08em] text-muted-foreground uppercase">Tools</h3>
-          <p className="mt-2 text-[1.1rem] leading-snug lg:text-[1.15rem]">{tools.join(' · ')}</p>
+          </dl>
         </Reveal>
       </div>
     </section>
@@ -601,11 +603,11 @@ export default function App() {
         ) : (
           <>
             <Hero />
-            <Work />
             <Brands />
-            <Expertise />
             <Gallery />
+            <Work />
             <About />
+            <Skills />
             <Contact />
           </>
         )}

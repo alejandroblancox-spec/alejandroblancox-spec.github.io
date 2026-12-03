@@ -20,42 +20,21 @@ export const perspective = {
   ],
 }
 
-export const expertise = {
-  eyebrow: 'What I do',
-  title: 'From understanding the opportunity to making it work.',
-  intro:
-    'My experience spans the different stages of marketing, allowing me to contribute to a project from its initial direction through execution and optimization.',
-  stages: [
-    {
-      name: 'Strategy',
-      title: 'Finding the right direction.',
-      short: 'Research the audience and the business to give every idea a clear purpose.',
-      text: 'Every project begins with questions. Who are we trying to reach? What do they care about? What is the business trying to achieve? I use research, audience insights, and an understanding of the business to give the creative work a clear purpose.',
-      items: ['Marketing strategy', 'Audience and competitive research', 'Brand positioning', 'Campaign development', 'Content strategy', 'Account management'],
-    },
-    {
-      name: 'Creative',
-      title: 'Giving the idea a voice.',
-      short: 'Write the copy and produce the content that brings the idea to life.',
-      text: 'Once the direction is clear, the challenge is communicating it in a way that feels relevant to the audience and recognizable to the brand. I develop the messaging, write the copy, and produce the content that turns an idea into something people can experience.',
-      items: ['Copywriting', 'Brand messaging', 'Scriptwriting', 'Creative direction', 'Video production and editing', 'Social media', 'Email marketing'],
-    },
-    {
-      name: 'Performance',
-      title: 'Learning from the response.',
-      short: 'Use the results to see what works and make the next round better.',
-      text: 'Publishing a campaign is the beginning of understanding how well it works. I use performance data to see what resonates, where opportunities are being missed, and how the next version can improve.',
-      items: ['Paid advertising', 'Lead generation', 'Campaign optimization', 'Performance reporting', 'CRM systems', 'Marketing automation'],
-    },
+// Plain skills, each with one line on what Alejandro did and where. Numbers follow Agent Notes/facts.md exactly.
+export const skills = {
+  eyebrow: 'Skills',
+  title: 'What I do.',
+  items: [
+    { name: 'Social media content', text: 'Content strategy and video for Peace of Mind Wellness on TikTok and Instagram, accounts with 6.9M+ views.' },
+    { name: 'Video production & editing', text: 'Scripts, shoots and edits, from brand campaigns at TruFace Studios to a food story for Yauca in Wynwood.' },
+    { name: 'Bilingual copywriting', text: 'Scripts, captions and brand messaging in English and Spanish for TruFace Studios clients.' },
+    { name: 'Brand campaigns', text: 'Directed campaign visuals with TikTok LATAM and Alkimiads for Air Wick, Scotch-Brite and Royal Prestige.' },
+    { name: 'Paid ads & lead generation', text: 'Meta ad campaigns that bring Peace of Mind Wellness about 60 qualified leads a month.' },
+    { name: 'Funnels & CRM', text: 'Landing pages, AI agents that qualify leads on WhatsApp and Instagram, and booking flows for clinics at INVEXA Growth.' },
+    { name: 'AI video & photography', text: 'AI commercials for TruFace Studios clients, plus AI video and photography made with Higgsfield.' },
+    { name: 'Email marketing', text: 'Email campaigns and content calendars for the restaurant brands at Julia & Henry’s.' },
   ],
 }
-
-export const proof = [
-  { value: '6.9M+', label: 'video views on channels where I lead content' },
-  { value: '~60', label: 'qualified leads a month from my campaigns' },
-  { value: '67.8K', label: 'views on one Miami food story' },
-  { value: '5', label: 'brands in campaigns with TikTok LATAM' },
-]
 
 export type Project = {
   slug: string
@@ -227,34 +206,6 @@ export const about = {
 export const tools = ['CapCut', 'Adobe Premiere', 'Canva', 'Higgsfield', 'Meta Ads Manager', 'GoHighLevel', 'ChatGPT', 'Claude', 'Notion']
 
 export const background = {
-  eyebrow: 'Experience & education',
-  title: 'Where I’ve put these ideas into practice.',
-  jobs: [
-    {
-      title: 'Digital Communications & Campaign Lead',
-      company: 'INVEXA Growth',
-      dates: '2025 to present',
-      text: 'Building systems that connect content, campaigns, AI lead qualification, and booking for businesses that need clients.',
-    },
-    {
-      title: 'Clinic Operations & Marketing Manager',
-      company: 'Peace of Mind Wellness',
-      dates: '2024 to present',
-      text: 'Connecting marketing with business operations, patient acquisition, content production, and performance analysis.',
-    },
-    {
-      title: 'Marketing & Multimedia Strategist',
-      company: 'TruFace Studios',
-      dates: '2022 to present',
-      text: 'Developing bilingual brand communication, managing creative projects, producing content, and working directly with businesses across multiple industries.',
-    },
-    {
-      title: 'Marketing Intern',
-      company: 'King Goose Hospitality, Julia & Henry’s',
-      dates: '2022',
-      text: 'Supporting restaurant brands through digital communication, email marketing, and content planning.',
-    },
-  ],
   education: {
     title: 'B.A. in Hospitality Management',
     school: 'Florida International University',
