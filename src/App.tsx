@@ -396,7 +396,7 @@ function About() {
           <Prose paragraphs={about.paragraphs.slice(2, 3)} className="mt-6" />
           <picture className="mt-6 hidden aspect-[2/1] overflow-hidden xl:block">
             <source type="image/avif" srcSet={`${site.hats(800, 'avif')} 800w, ${site.hats(920, 'avif')} 920w`} sizes="40vw" />
-            <img src={site.hats(800, 'webp')} width={920} height={1636} loading="lazy" decoding="async" alt="Two people in large orange hats walking toward the camera, from a TruFace Studios shoot" className="h-full w-full object-cover object-[45%_40%]" />
+            <img src={site.hats(800, 'webp')} width={920} height={1635} loading="lazy" decoding="async" alt="Alejandro in a large orange hat and white overalls walking down a city sidewalk, from a TruFace Studios shoot" className="h-full w-full object-cover object-[50%_57%]" />
           </picture>
         </div>
         <Reveal className="lg:pt-2">
